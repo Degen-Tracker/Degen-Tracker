@@ -83,7 +83,8 @@ button.day.win{background:var(--c-up);color:var(--c-daytext)}button.day.loss{bac
 #setWrap{display:flex;gap:12px;align-items:flex-start}#tabs{display:flex;flex-direction:column;gap:8px}#setWrap section{flex:1;min-width:0;margin:0}
 #tabs [aria-pressed=true]{border:3px solid var(--c-sel);font-weight:700}
 .switch{display:flex;gap:10px;align-items:center}.switch input{width:24px;height:24px}
-#colors label{display:flex;justify-content:space-between;align-items:center}#colors input{width:56px;height:36px;padding:2px}
+#colors label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0}#colors input{width:56px;height:36px;padding:2px;flex:0 0 56px}#colors .color-reset{width:auto;flex:0 0 auto;background:#c62828;color:#fff;border:0;font-weight:700;padding:6px 12px}
+#tabs button{width:100%;border:0;border-radius:0;text-align:left;padding:12px;background:var(--c-side);color:var(--c-sidetext)}#tabs [aria-pressed=true]{border:0;border-left:4px solid var(--c-sel);font-weight:700}
 #scene{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 #scene i{position:absolute;top:-20px;border-radius:50%;background:var(--c-snow);box-shadow:0 0 3px 1px var(--c-flake);animation:fall linear infinite}
 #scene div{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;font-size:2rem;opacity:.9;border-bottom:10px solid var(--c-snow)}
@@ -103,8 +104,8 @@ body.winter{padding-bottom:0}body.winter main{padding-top:34px}
 .wrap{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:1fr auto}.wrap>nav{grid-column:1;grid-row:1/3}.wrap>main{grid-column:2;grid-row:1;width:100%}
 #ground{grid-column:2;grid-row:2;display:flex;justify-content:space-between;align-items:flex-end;padding:0 8px;font-size:2rem;border-bottom:10px solid var(--c-snow)}
 #ground[hidden]{display:none}
-.switch{position:relative;cursor:pointer}.switch input{position:absolute;right:0;width:56px;height:36px;opacity:0;margin:0;cursor:pointer}
-.track{margin-left:auto;position:relative;width:56px;height:36px;border-radius:18px;background:#e9e9ec;box-shadow:inset 0 2px 5px #0003;color:#777;font-size:10px;font-weight:700;line-height:36px;text-align:right;padding:0 7px}
+.switch{position:relative;cursor:pointer}.switch input{position:absolute;right:0;width:68px;height:36px;opacity:0;margin:0;cursor:pointer}
+.track{margin-left:auto;position:relative;width:68px;height:36px;border-radius:18px;background:#e9e9ec;box-shadow:inset 0 2px 5px #0003;color:#777;font-size:10px;font-weight:700;line-height:36px;text-align:right;padding:0 7px}
 .track::before{content:'OFF'}.track::after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 3px 8px #0004;transition:left .2s}
 .switch input:checked+.track{background:#00cc55;color:#06702f;text-align:left}.switch input:checked+.track::before{content:'ON'}.switch input:checked+.track::after{left:24px}
 .switch input:focus-visible+.track{outline:3px solid var(--c-sel)}
@@ -119,6 +120,12 @@ body.winter{padding-bottom:0}body.winter main{padding-top:34px}
 .reset-actions button{flex:1;min-height:44px;width:50%;font-weight:700}
 #cancelReset{background:#777;color:#fff;border:0}
 #confirmReset{background:#16803f;color:#fff;border:0}
+.theme-actions{display:flex;gap:8px}.theme-actions button{flex:1}#saveColorsBottom,.theme-save{background:#16803f;color:#fff;border:0;font-weight:700}#resetColors{background:#c62828;color:#fff;border:0;font-weight:700}.theme-savebar{position:fixed;z-index:900;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px #0003;width:min(360px,calc(100% - 32px))}.theme-savebar[hidden]{display:none}.theme-savebar button{flex:1}.theme-revert{background:#777;color:#fff;border:0;font-weight:700}
+</style>
+
+<style>
+/* Soft repeating cloud background with a clear outline, matching the supplied reference. */
+body{background-color:var(--c-bg,var(--bg))!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='210' viewBox='0 0 320 210'%3E%3Cg fill='%23fff' stroke='%2317325c' stroke-width='3.5' stroke-linejoin='round'%3E%3Cpath d='M24 66c-1-14 10-25 25-25 4-20 22-31 41-24 12-18 42-18 54 1 18-4 34 8 35 25 16 1 26 12 24 25-2 13-13 20-29 19H49C34 87 24 79 24 66Z'/%3E%3Cpath d='M184 157c0-13 11-23 25-23 5-18 23-27 40-20 13-16 39-15 49 3 17-3 30 8 31 23 13 2 21 12 18 24-3 12-13 17-27 17H209c-15 0-25-9-25-24Z' transform='translate(-20 -8)'/%3E%3C/g%3E%3C/svg%3E");background-size:320px 210px;background-attachment:fixed}
 </style>
 </head>
 <body>
@@ -161,7 +168,7 @@ body.winter{padding-bottom:0}body.winter main{padding-top:34px}
   <p><button id="export" data-t="backup"></button></p>
   <label><span data-t="restore"></span><input type="file" id="import" accept=".json"></label>
 </section>
-<section id="theme" hidden><label class="switch"><span data-t="winter"></span> ❄️<input type="checkbox" role="switch" id="winter"><span class="track" aria-hidden="true"></span></label><div id="colors"></div><p><button type="button" id="resetColors" data-t="reset"></button></p><div id="resetDialog" class="reset-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resetQuestion"><div class="reset-box"><p id="resetQuestion">Are you sure you want to reset the theme?</p><div class="reset-actions"><button type="button" id="cancelReset">No, I do not</button><button type="button" id="confirmReset">Yes, I am sure</button></div></div></div></section></div></main>
+<section id="theme" hidden><label class="switch"><span data-t="winter"></span> ❄️<input type="checkbox" role="switch" id="winter"><span class="track" aria-hidden="true"></span></label><div id="colors"></div><p class="theme-actions"><button type="button" id="resetColors" data-t="reset"></button><button type="button" id="saveColorsBottom">Save</button></p><div id="resetDialog" class="reset-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resetQuestion"><div class="reset-box"><p id="resetQuestion">Are you sure you want to reset the theme?</p><div class="reset-actions"><button type="button" id="cancelReset">No, I do not</button><button type="button" id="confirmReset">Yes, I am sure</button></div></div></div></section></div></main>
 </div>
 <script>
 const $=id=>document.getElementById(id),KEY='betCalendar',SET='degenSettings';
@@ -310,38 +317,27 @@ load();addLeg();form();render();
 <script>
 (()=>{
 const list=[['bg', 'Page background', '#e3eefb'], ['cloud', 'Clouds', '#ffffff'], ['card', 'Cards', '#ffffff'], ['ink', 'Main text', '#17325c'], ['mute', 'Secondary text', '#5b7096'], ['line', 'Borders', '#d3e1f4'], ['top', 'Top bar', '#5b8cc9'], ['side', 'Side panel', '#3f6fb0'], ['cal', 'Calendar button', '#2c5590'], ['sidetext', 'Side panel text', '#ffffff'], ['field', 'Buttons and boxes', '#ffffff'], ['fieldtext', 'Button and box text', '#17325c'], ['up', 'Up day', '#16803f'], ['down', 'Down day', '#c22f3f'], ['daytext', 'Up/down day text', '#ffffff'], ['win', 'Win text', '#137a4b'], ['loss', 'Loss text', '#b3313f'], ['ok', 'Confirm button', '#16803f'], ['oktext', 'Confirm text', '#ffffff'], ['sel', 'Selected day outline', '#2f6fd0'], ['snow', 'Snow', '#ffffff'], ['flake', 'Snow edge', '#7fb2e8']],KEY='degenTheme',$=id=>document.getElementById(id);
-let th={colors:{},winter:false};
-try{th={...th,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(th))}catch(e){}};
+const defaults={colors:{},winter:false};let saved={...defaults};
+try{saved={...defaults,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+let th=JSON.parse(JSON.stringify(saved));
+const clone=x=>JSON.parse(JSON.stringify(x));
+const dirty=()=>JSON.stringify(th)!==JSON.stringify(saved);
+let bottomVisible=false;const updateBar=()=>{bar.hidden=!dirty()||bottomVisible;bottom.disabled=!dirty();bottom.style.opacity=dirty()?'1':'.55'};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(th));saved=clone(th)}catch(e){alert('Could not save in this browser.')}updateBar()};
 const scene=$('scene');
 for(let n=0;n<60;n++){const f=document.createElement('i'),z=3+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;scene.append(f)}
-const ground=document.createElement('div');ground.id='ground';ground.setAttribute('aria-hidden','true');ground.hidden=true;document.querySelector('.wrap').append(ground);
-scene.insertAdjacentHTML('beforeend','<p></p>');
-ground.insertAdjacentHTML('beforeend',''+['🎄','⛄','🎄','🎁','🎄','🦌','🎄'].map(x=>`<span>${x}</span>`).join(''));
-function apply(){
-  for(const [k,,d] of list){const v=th.colors[k]||d;document.documentElement.style.setProperty('--c-'+k,v);$('col-'+k).value=v}
-  scene.hidden=ground.hidden=!th.winter;$('winter').checked=th.winter;document.body.classList.toggle('winter',th.winter);
-}
-for(const [k,name] of list){
-  const l=document.createElement('label'),i=document.createElement('input');
-  i.type='color';i.id='col-'+k;i.oninput=()=>{th.colors[k]=i.value;save();apply()};
-  l.append(name,i);$('colors').append(l);
-}
-$('winter').onchange=e=>{th.winter=e.target.checked;save();apply()};
-$('resetColors').onclick=()=>{$('resetDialog').hidden=false;$('cancelReset').focus()};
-$('cancelReset').onclick=()=>{$('resetDialog').hidden=true};
-$('confirmReset').onclick=()=>{th={colors:{},winter:false};save();apply();$('resetDialog').hidden=true};
-$('resetDialog').onclick=e=>{if(e.target===$('resetDialog'))$('resetDialog').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resetDialog').hidden)$('resetDialog').hidden=true});
-const tabs=document.querySelectorAll('[data-tab]');
-tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b}));
+const ground=document.createElement('div');ground.id='ground';ground.setAttribute('aria-hidden','true');ground.hidden=true;document.querySelector('.wrap').append(ground);scene.insertAdjacentHTML('beforeend','<p></p>');ground.insertAdjacentHTML('beforeend',['🎄','⛄','🎄','🎁','🎄','🦌','🎄'].map(x=>`<span>${x}</span>`).join(''));
+function apply(){for(const [k,,d] of list){const el=$('col-'+k),v=th.colors[k]||d;document.documentElement.style.setProperty('--c-'+k,v);if(el)el.value=v}scene.hidden=ground.hidden=!th.winter;$('winter').checked=th.winter;document.body.classList.toggle('winter',th.winter);updateBar()}
+for(const [k,name,def] of list){const l=document.createElement('label'),wrap=document.createElement('span'),i=document.createElement('input'),r=document.createElement('button');wrap.textContent=name;i.type='color';i.id='col-'+k;i.oninput=()=>{th.colors[k]=i.value;apply()};r.type='button';r.className='color-reset';r.textContent='Reset';r.onclick=()=>{if((th.colors[k]||def)===def)return;delete th.colors[k];apply()};l.append(wrap,i,r);$('colors').append(l)}
+$('winter').onchange=e=>{if(th.winter===e.target.checked)return;th.winter=e.target.checked;apply()};
+$('resetColors').onclick=()=>{if(!dirty())return;$('resetDialog').hidden=false;$('cancelReset').focus()};$('cancelReset').onclick=()=>{$('resetDialog').hidden=true};$('confirmReset').onclick=()=>{th={colors:{},winter:false};apply();$('resetDialog').hidden=true};$('resetDialog').onclick=e=>{if(e.target===$('resetDialog'))$('resetDialog').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resetDialog').hidden)$('resetDialog').hidden=true});
+const tabs=document.querySelectorAll('[data-tab]');tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b}));
+const bar=document.createElement('div');bar.className='theme-savebar';bar.hidden=true;bar.innerHTML='<button type="button" class="theme-revert">Revert</button><button type="button" class="theme-save">Save</button>';document.body.append(bar);const bottom=$('saveColorsBottom');
+bar.querySelector('.theme-revert').onclick=()=>{th=clone(saved);apply()};bar.querySelector('.theme-save').onclick=persist;bottom.onclick=()=>{if(dirty())persist()};
+const observer=new IntersectionObserver(entries=>{bottomVisible=entries[0].isIntersecting;updateBar()},{threshold:.1});observer.observe(bottom);
+const pick=$('font');const useFont=f=>{document.documentElement.style.setProperty('--font',f==='system-ui'?f:`"${f}"`);pick.value=f};let font='Bitter';try{font=localStorage.getItem('degenFont')||font}catch(e){}useFont(font);pick.onchange=()=>{useFont(pick.value);try{localStorage.setItem('degenFont',pick.value)}catch(e){}};
 apply();
-const pick=$('font');
-const useFont=f=>{document.documentElement.style.setProperty('--font',f==='system-ui'?f:`"${f}"`);pick.value=f};
-let font='Bitter';try{font=localStorage.getItem('degenFont')||font}catch(e){}
-useFont(font);
-pick.onchange=()=>{useFont(pick.value);try{localStorage.setItem('degenFont',pick.value)}catch(e){}};
-})();
+})();;
 </script>
 </body>
 </html>
