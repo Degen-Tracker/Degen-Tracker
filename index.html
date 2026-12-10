@@ -39,6 +39,17 @@ button.day{min-width:0;min-height:76px}
 button.day.win{background:#16803f;color:#fff}button.day.loss{background:#c22f3f;color:#fff}
 .day small{font-size:.8rem;font-weight:700;white-space:nowrap}
 @media(max-width:600px){nav a{flex:1}.day small{font-size:.62rem}}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;z-index:5}
+#list li{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr auto;align-items:center;overflow-wrap:anywhere}
+#list li.none{display:block}
+#list small{display:block;color:var(--mute)}
+@media(max-width:800px){#list li{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{height:auto;align-self:stretch}}
+header{position:sticky;top:0;z-index:10;height:64px}header img{height:44px;width:auto;max-width:100%;object-fit:contain}
+nav{top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px)}
+#picker{position:relative}#pick{min-width:48px;width:48px;font-size:1.3rem;padding:0}
+#jump{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
+@media(max-width:600px){nav{height:auto}}
 </style>
 </head>
 <body>
@@ -47,10 +58,12 @@ button.day.win{background:#16803f;color:#fff}button.day.loss{background:#c22f3f;
 <nav><a href="#" id="toCal" data-t="calendar"></a><a href="#settings" target="_blank" data-t="settings"></a></nav>
 <main id="calView">
   <div class="stats">
+    <div><span data-t="today"></span><b id="day"></b></div>
+    <div><span data-t="week"></span><b id="week"></b></div>
     <div><span data-t="month"></span><b id="net"></b></div>
     <div><span data-t="all"></span><b id="all"></b></div>
   </div>
-  <div class="bar"><button id="prev">‹</button><h2 id="title"></h2><button id="next">›</button></div>
+  <div class="bar"><button id="prev">‹</button><div class="row" style="margin:0"><h2 id="title"></h2><span id="picker"><button type="button" id="pick" aria-label="Choose date">📅</button><input type="date" id="jump" tabindex="-1" aria-hidden="true"></span></div><button id="next">›</button></div>
   <div class="grid" id="cal"></div>
   <section>
     <select id="type"><option value="sports" data-t="sports"></option><option value="trading" data-t="trading"></option><option value="other" data-t="other"></option></select>
@@ -81,13 +94,13 @@ button.day.win{background:#16803f;color:#fff}button.day.loss{background:#c22f3f;
 </div>
 <script>
 const $=id=>document.getElementById(id),KEY='betCalendar',SET='degenSettings';
-const K='calendar settings month all sports trading other addLeg what result won lost push confirm language currency country backup restore stake odds pl leg del empty history'.split(' ');
+const K='calendar settings month all sports trading other addLeg what result won lost push confirm language currency country backup restore stake odds pl leg del empty history type wager payout today week'.split(' ');
 const T={
-en:'Calendar|Settings|This month|All time|Sports bets|Trading|Other|Add leg|Description|Result|Won|Lost|Push|Confirm|Language|Currency|Country|Download backup|Restore backup|Stake|Odds|Amount won or lost|Leg|Delete|Nothing on this day yet.|History',
-es:'Calendario|Ajustes|Este mes|Total|Apuestas deportivas|Trading|Otro|Añadir selección|Descripción|Resultado|Ganada|Perdida|Nula|Confirmar|Idioma|Moneda|País|Descargar copia|Restaurar copia|Importe apostado|Cuota|Cantidad ganada o perdida|Selección|Eliminar|Nada en este día.|Historial',
-fr:'Calendrier|Paramètres|Ce mois|Total|Paris sportifs|Trading|Autre|Ajouter une sélection|Description|Résultat|Gagné|Perdu|Remboursé|Confirmer|Langue|Devise|Pays|Télécharger la sauvegarde|Restaurer la sauvegarde|Mise|Cote|Montant gagné ou perdu|Sélection|Supprimer|Rien ce jour-là.|Historique',
-de:'Kalender|Einstellungen|Dieser Monat|Gesamt|Sportwetten|Trading|Sonstiges|Auswahl hinzufügen|Beschreibung|Ergebnis|Gewonnen|Verloren|Rückerstattet|Bestätigen|Sprache|Währung|Land|Sicherung herunterladen|Sicherung laden|Einsatz|Quote|Gewinn- oder Verlustbetrag|Auswahl|Löschen|Noch keine Einträge.|Verlauf',
-pt:'Calendário|Configurações|Este mês|Total|Apostas esportivas|Trading|Outro|Adicionar seleção|Descrição|Resultado|Ganhou|Perdeu|Anulada|Confirmar|Idioma|Moeda|País|Baixar backup|Restaurar backup|Valor apostado|Odds|Valor ganho ou perdido|Seleção|Excluir|Nada neste dia.|Histórico'};
+en:'Calendar|Settings|This month|All time|Sports bets|Trading|Other|Add leg|Description|Result|Won|Lost|Push|Confirm|Language|Currency|Country|Download backup|Restore backup|Stake|Odds|Amount won or lost|Leg|Delete|Nothing on this day yet.|History|Type|Wager|Payout|Today|This week',
+es:'Calendario|Ajustes|Este mes|Total|Apuestas deportivas|Trading|Otro|Añadir selección|Descripción|Resultado|Ganada|Perdida|Nula|Confirmar|Idioma|Moneda|País|Descargar copia|Restaurar copia|Importe apostado|Cuota|Cantidad ganada o perdida|Selección|Eliminar|Nada en este día.|Historial|Tipo|Apuesta|Pago|Hoy|Esta semana',
+fr:'Calendrier|Paramètres|Ce mois|Total|Paris sportifs|Trading|Autre|Ajouter une sélection|Description|Résultat|Gagné|Perdu|Remboursé|Confirmer|Langue|Devise|Pays|Télécharger la sauvegarde|Restaurer la sauvegarde|Mise|Cote|Montant gagné ou perdu|Sélection|Supprimer|Rien ce jour-là.|Historique|Type|Mise|Gain total|Aujourd’hui|Cette semaine',
+de:'Kalender|Einstellungen|Dieser Monat|Gesamt|Sportwetten|Trading|Sonstiges|Auswahl hinzufügen|Beschreibung|Ergebnis|Gewonnen|Verloren|Rückerstattet|Bestätigen|Sprache|Währung|Land|Sicherung herunterladen|Sicherung laden|Einsatz|Quote|Gewinn- oder Verlustbetrag|Auswahl|Löschen|Noch keine Einträge.|Verlauf|Art|Einsatz|Auszahlung|Heute|Diese Woche',
+pt:'Calendário|Configurações|Este mês|Total|Apostas esportivas|Trading|Outro|Adicionar seleção|Descrição|Resultado|Ganhou|Perdeu|Anulada|Confirmar|Idioma|Moeda|País|Baixar backup|Restaurar backup|Valor apostado|Odds|Valor ganho ou perdido|Seleção|Excluir|Nada neste dia.|Histórico|Tipo|Aposta|Retorno|Hoje|Esta semana'};
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Could not save in this browser.')}};
 let bets,cfg,view=new Date(),selected;view.setDate(1);
@@ -134,7 +147,10 @@ function render(){
   const fmt=(d,o)=>d.toLocaleDateString(loc(),o);
   $('title').textContent=fmt(view,{month:'long',year:'numeric'});
   $('date').textContent=fmt(new Date(selected+'T12:00'),{dateStyle:'long'});
-  for(const [id,a] of [['net',bets.filter(b=>b.date.startsWith(iso(view).slice(0,7)))],['all',bets]]){$(id).textContent=money(sum(a));$(id).className=tone(sum(a))}
+  const start=new Date(selected+'T12:00');start.setDate(start.getDate()-start.getDay());
+  const end=new Date(start);end.setDate(end.getDate()+6);
+  $('jump').value=selected;
+  for(const [id,a] of [['day',bets.filter(b=>b.date===selected)],['week',bets.filter(b=>b.date>=iso(start)&&b.date<=iso(end))],['net',bets.filter(b=>b.date.startsWith(iso(view).slice(0,7)))],['all',bets]]){$(id).textContent=money(sum(a));$(id).className=tone(sum(a))}
   const cal=$('cal');cal.replaceChildren();
   for(let i=0;i<7;i++)cal.append(el('div',fmt(new Date(2023,0,1+i),{weekday:'short'}),'dow'));
   for(let i=0;i<new Date(y,m,1).getDay();i++)cal.append(el('div'));
@@ -148,13 +164,18 @@ function render(){
   $('histTitle').textContent=`${t('history')}: ${$('date').textContent}`;
   const list=$('list');list.replaceChildren();
   const today=bets.filter(b=>b.date===selected);
-  if(!today.length)list.append(el('li',t('empty')));
+  if(!today.length)list.append(el('li',t('empty'),'none'));
   today.forEach(b=>{
     const li=el('li'),x=el('button',t('del'));
-    const info=el('span',`${t(b.type||'sports')}: ${b.legs?b.legs.map(l=>`${l.what} [${l.odds>0?'+':''}${l.odds}]`).join(' + '):b.what} (${nf().format(b.stake)}) ${b.result==='pending'?'':t(b.result)} `);
-    info.append(el('b',money(profit(b)),tone(profit(b))));
+    const cell=(label,value,cls,note)=>{const c=el('div');c.append(el('small',label),el('b',value,cls));if(note)c.append(el('small',note));li.append(c)};
+    const sports=!b.type||b.type==='sports',done=b.result!=='pending';
+    cell(t('type'),t(b.type||'sports'),'',b.legs?b.legs.map(l=>`${l.what} [${l.odds>0?'+':''}${l.odds}]`).join(' + '):b.what);
+    cell(t('wager'),nf().format(b.stake));
+    cell(t('odds'),sports?(b.odds>0?'+':'')+Math.round(b.odds):'–');
+    cell(t('result'),done?t(b.result):'–',b.result==='won'?'win':b.result==='lost'?'loss':'');
+    cell(t('payout'),done?nf().format(Math.max(0,b.stake+profit(b))):'–');
     x.onclick=()=>{if(confirm(t('del')+'?')){bets=bets.filter(a=>a!==b);write(KEY,bets);render()}};
-    li.append(info,x);list.append(li);
+    li.append(x);list.append(li);
   });
 }
 $('form').onsubmit=e=>{
@@ -170,8 +191,10 @@ $('form').onsubmit=e=>{
 };
 $('addLeg').onclick=addLeg;
 $('type').onchange=$('result').onchange=form;
-$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};
-$('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);selected=iso(view);render()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);selected=iso(view);render()};
+$('pick').onclick=()=>{try{$('jump').showPicker()}catch(e){$('jump').focus();$('jump').click()}};
+$('jump').onchange=e=>{if(!e.target.value)return;selected=e.target.value;view=new Date(selected+'T12:00');view.setDate(1);render()};
 for(const c of ['USD','EUR','GBP','CAD','AUD','MXN','BRL','JPY'])$('currency').add(new Option(c,c));
 for(const c of ['US','CA','MX','BR','GB','IE','ES','FR','DE','PT','AU','JP'])$('country').add(new Option(new Intl.DisplayNames(['en'],{type:'region'}).of(c),c));
 for(const k of ['lang','currency','country'])$(k).onchange=e=>{cfg[k]=e.target.value;write(SET,cfg);render()};
@@ -184,7 +207,7 @@ $('import').onchange=async e=>{
   e.target.value='';
 };
 onhashchange=render;
-$('toCal').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);selected=iso(new Date());view=new Date();view.setDate(1);render();$('title').scrollIntoView({behavior:'smooth'})};
+$('toCal').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);selected=iso(new Date());view=new Date();view.setDate(1);render();scrollTo({top:0,behavior:'smooth'})};
 onstorage=()=>{load();render()};
 load();addLeg();form();render();
 </script>
