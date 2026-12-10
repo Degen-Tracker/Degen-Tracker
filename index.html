@@ -171,6 +171,7 @@ body.winter{padding-bottom:0}body.winter main{padding-top:34px}
 <main id="homeView" hidden><h1>COMING SOON</h1></main>
 <main id="donateView" hidden><h2>Donations</h2><section><p>Coming soon.</p></section></main>
 <main id="calView">
+  <h2 id="activeCalendarTitle" class="active-calendar-title"></h2>
   <div class="stats">
     <div><span data-t="today"></span><b id="day"></b></div>
     <div><span data-t="week"></span><b id="week"></b></div>
@@ -259,7 +260,7 @@ function form(){
 function renderCalendars(){
  window.calendars=calendars;window.activeCalendar=activeCalendar;
  const host=$('calendarItems');host.replaceChildren();
- calendars.forEach(c=>{const entry=el('div','','calendar-entry'+(c.id===activeCalendar?' active':''));entry.style.background=c.color||'#33493f';const pick=el('button',c.name,'calendar-select');pick.type='button';pick.title=c.description||c.name;pick.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;$('calendarNavMenu').hidden=true;$('calendarNavButton').setAttribute('aria-expanded','false');activeCalendar=c.id;window.activeCalendar=activeCalendar;location.hash='#calendar';bets=c.bets||[];editing=null;window.dispatchEvent(new Event('calendarchange'));render()};const menu=el('button','⋯','calendar-menu');menu.type='button';menu.setAttribute('aria-label','Calendar options');menu.onclick=e=>{document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove());const pop=el('div','','calendar-dropdown');const edit=el('button','Edit');edit.type='button';edit.onclick=()=>{pop.remove();openCalendarModal('edit',c)};const duplicate=el('button','Duplicate');duplicate.type='button';duplicate.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();const copy={id:'cal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:(c.name+' copy').slice(0,25),description:c.description||'',color:c.color||'#33493f',bets:[],theme:JSON.parse(JSON.stringify(c.theme||{colors:{},winter:false}))};calendars.push(copy);activeCalendar=copy.id;window.calendars=calendars;window.activeCalendar=activeCalendar;bets=[];localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()};const del=el('button','Delete');del.type='button';del.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();if(calendars.length===1){alert('You must keep at least one calendar.');return}if(confirm('Delete "'+c.name+'"? This cannot be undone.')){calendars=calendars.filter(x=>x.id!==c.id);if(activeCalendar===c.id)activeCalendar=calendars[0].id;localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()}};pop.append(edit,duplicate,del);entry.append(pop);const r=entry.getBoundingClientRect();pop.style.position='fixed';pop.style.right='auto';pop.style.left=Math.min(r.right,innerWidth-pop.offsetWidth-8)+'px';pop.style.top=Math.max(8,Math.min(r.top,innerHeight-pop.offsetHeight-8))+'px';let timer;entry.onmouseenter=()=>clearTimeout(timer);entry.onmouseleave=()=>{timer=setTimeout(()=>pop.remove(),200)};e.stopPropagation()};entry.append(pick,menu);host.append(entry)});
+ calendars.forEach(c=>{const entry=el('div','','calendar-entry'+(c.id===activeCalendar?' active':''));entry.style.background=c.color||'#33493f';entry.draggable=true;const handle=el('span','','calendar-drag-handle');handle.setAttribute('aria-label','Drag to reorder calendar');handle.setAttribute('title','Hold and drag to reorder');handle.innerHTML='<svg viewBox="0 0 12 18" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="3" cy="15" r="1.5"/><circle cx="9" cy="15" r="1.5"/></svg>';const pick=el('button',c.name,'calendar-select');pick.type='button';pick.title=c.description||c.name;pick.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;$('calendarNavMenu').hidden=true;$('calendarNavButton').setAttribute('aria-expanded','false');activeCalendar=c.id;window.activeCalendar=activeCalendar;location.hash='#calendar';bets=c.bets||[];editing=null;window.dispatchEvent(new Event('calendarchange'));render()};const menu=el('button','⋯','calendar-menu');menu.type='button';menu.setAttribute('aria-label','Calendar options');menu.onclick=e=>{document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove());const pop=el('div','','calendar-dropdown');const edit=el('button','Edit');edit.type='button';edit.onclick=()=>{pop.remove();openCalendarModal('edit',c)};const duplicate=el('button','Duplicate');duplicate.type='button';duplicate.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();const copy={id:'cal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:(c.name+' copy').slice(0,25),description:c.description||'',color:c.color||'#33493f',bets:[],theme:JSON.parse(JSON.stringify(c.theme||{colors:{},winter:false}))};calendars.push(copy);activeCalendar=copy.id;window.calendars=calendars;window.activeCalendar=activeCalendar;bets=[];localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()};const del=el('button','Delete');del.type='button';del.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();if(calendars.length===1){alert('You must keep at least one calendar.');return}if(confirm('Delete "'+c.name+'"? This cannot be undone.')){calendars=calendars.filter(x=>x.id!==c.id);if(activeCalendar===c.id)activeCalendar=calendars[0].id;localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()}};pop.append(edit,duplicate,del);entry.append(pop);const r=entry.getBoundingClientRect();pop.style.position='fixed';pop.style.right='auto';pop.style.left=Math.min(r.right,innerWidth-pop.offsetWidth-8)+'px';pop.style.top=Math.max(8,Math.min(r.top,innerHeight-pop.offsetHeight-8))+'px';let timer;entry.onmouseenter=()=>clearTimeout(timer);entry.onmouseleave=()=>{timer=setTimeout(()=>pop.remove(),200)};e.stopPropagation()};entry.addEventListener('dragstart',e=>{if(!e.target.closest('.calendar-drag-handle')){e.preventDefault();return}e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);entry.classList.add('dragging')});entry.addEventListener('dragend',()=>{entry.classList.remove('dragging');host.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'))});entry.addEventListener('dragover',e=>{if(!host.querySelector('.calendar-entry.dragging'))return;e.preventDefault();e.dataTransfer.dropEffect='move';if(entry!==host.querySelector('.calendar-entry.dragging'))entry.classList.add('drag-over')});entry.addEventListener('dragleave',()=>entry.classList.remove('drag-over'));entry.addEventListener('drop',e=>{e.preventDefault();entry.classList.remove('drag-over');const draggedId=e.dataTransfer.getData('text/plain');if(!draggedId||draggedId===c.id)return;const from=calendars.findIndex(x=>x.id===draggedId),to=calendars.findIndex(x=>x.id===c.id);if(from<0||to<0)return;const [moved]=calendars.splice(from,1);calendars.splice(to,0,moved);localStorage.setItem(CALS,JSON.stringify(calendars));renderCalendars()});entry.append(handle,pick,menu);host.append(entry)});
 }
 window.renderCalendars=renderCalendars;
 function openCalendarModal(mode,c=null){calendarEdit=mode==='edit'?c:null;$('calendarModalTitle').textContent=calendarEdit?'Edit calendar':'Create a calendar';$('calendarName').value=c?.name||'';$('calendarDescription').value=c?.description||'';$('calendarColor').value=c?.color||'#33493f';$('calendarModal').hidden=false;$('calendarName').focus()}
@@ -271,6 +272,7 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   const page=location.hash==='#settings'?'setView':location.hash==='#home'?'homeView':location.hash==='#donate'?'donateView':'calView';
   for(const id of ['homeView','calView','setView','donateView'])$(id).hidden=id!==page;renderCalendars();
+  const activeCal=calendars.find(c=>c.id===activeCalendar);$('activeCalendarTitle').textContent=activeCal?.name||'Calendar';
   for(const k of ['lang','currency','country'])$(k).value=cfg[k];
   $('stakeLabel').textContent=`${t('stake')} (${symbol()})`;
   $('plLabel').textContent=`${t('pl')} (${symbol()})`;
@@ -529,7 +531,37 @@ body.panel-collapsed #siteFooter{margin-left:0}
  #calendarNavMenu{position:fixed;left:12px;right:auto;top:62px}
 }
 #brandGroup #brandHome{height:36px;width:auto;max-width:240px}
-@media(max-width:600px){#brandGroup #brandHome{height:auto;width:100%;max-width:150px}#calendarNavButton>span:not([id]),#donateNav>span{display:none}}
+/* Let the active page fill all space beside the slide-out panel. */
+@media(min-width:601px){
+ .wrap>main{max-width:none!important;width:calc(100% - 180px)!important;margin-left:180px!important;margin-right:0!important}
+ body.panel-collapsed .wrap>main{width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+/* Keep the winter decorations spanning the full available page width when the panel closes. */
+@media(min-width:601px){
+ #scene p,#scene div{left:180px;right:0;transition:left .22s ease}
+ #ground{margin-left:180px;width:calc(100% - 180px);box-sizing:border-box;transition:margin-left .22s ease,width .22s ease}
+ body.panel-collapsed #scene p,body.panel-collapsed #scene div{left:0}
+ body.panel-collapsed #ground{grid-column:1 / -1;margin-left:0;width:100%}
+}
+@media(max-width:600px){#scene p,#scene div{left:0}#ground{margin-left:0;width:100%}}
+
+/* Winter floor and its bottom icons follow the full content width when the panel closes. */
+@media(min-width:601px){
+ #ground{grid-column:2;justify-self:stretch;max-width:none}
+ body.panel-collapsed #ground{grid-column:1 / -1;justify-self:stretch;margin-left:0;width:100%}
+}
+/* Calendar list: six-dot drag handle, subtle hover shift, and reorder feedback. */
+#calendarNavMenu .calendar-entry{gap:5px;min-height:40px;overflow:visible}
+#calendarNavMenu .calendar-drag-handle{width:18px;min-width:18px;height:28px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;opacity:.72;color:inherit}
+#calendarNavMenu .calendar-drag-handle:active{cursor:grabbing}
+#calendarNavMenu .calendar-drag-handle svg{width:12px;height:18px;fill:currentColor}
+#calendarNavMenu .calendar-select{transition:transform .14s ease;padding-left:5px}
+#calendarNavMenu .calendar-entry:hover .calendar-select,#calendarNavMenu .calendar-entry:focus-within .calendar-select{transform:translateX(5px)}
+#calendarNavMenu .calendar-entry.dragging{opacity:.45}
+#calendarNavMenu .calendar-entry.drag-over{outline:2px dashed currentColor;outline-offset:2px}
+
+.active-calendar-title{font-size:1.45rem;font-weight:750;line-height:1.25;margin:2px 0 10px;padding:0 2px}
+@media(max-width:600px){#brandGroup #brandHome{height:auto;width:100%;max-width:150px}#calendarNavButton>span:not([id]),#donateNav>span{display:none}.active-calendar-title{font-size:1.25rem;margin:2px 0 8px}}
 </style>
 </body>
 </html>
