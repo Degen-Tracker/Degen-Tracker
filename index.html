@@ -892,6 +892,7 @@ function renderPresets(){
   host.append(wrap);
  }
 }
+window.addEventListener('accountpreferenceschange',()=>{try{presets=JSON.parse(localStorage.getItem(PRESETS))||[]}catch(e){presets=[]}renderPresets()});
 $('presetDiscard').onclick=()=>{$('presetModal').hidden=true;presetSlot=null};
 $('presetConfirm').onclick=()=>{if(presetSlot===null)return;const name=$('presetName').value.trim();if(!name||name.length>15){alert('Enter a preset name using 1–15 characters.');$('presetName').focus();return}presets[presetSlot]={name,theme:JSON.parse(JSON.stringify(th))};persistPresets();$('presetModal').hidden=true;presetSlot=null;renderPresets()};
 $('presetDontLoad').onclick=()=>{$('presetLoadModal').hidden=true;presetLoadSlot=null};
@@ -1259,7 +1260,7 @@ document.querySelectorAll('#profileMenu .pm-btn[data-go]').forEach(b=>b.onclick=
 
 /* ================= account extras: avatar, identity, sign out, cloud sync ================= */
 const DEF_AV=$('pfAvatar').innerHTML,HDR_P=$('profileButton').innerHTML;
-const AVK=id=>'degenAvatar:'+id,CAL_KEY='degenCalendars',OWNER_KEY='degenCalOwner',DIRTY_KEY='degenCalDirty';
+const AVK=id=>'degenAvatar:'+id,CAL_KEY='degenCalendars',OWNER_KEY='degenCalOwner',DIRTY_KEY='degenCalDirty',ACCOUNT_KEYS=['degenSettings','degenThemePresets','degenFont'];
 const rawSet=Storage.prototype.setItem;
 let avatarUrl='',cloudOK=true,calLoaded=false,applying=false,pushTimer=0,cloudMs=0,explicitOut=false,lastUid=null;
 let fromConfirm=/type=(signup|email|magiclink|invite)/.test(__h0);
@@ -1414,11 +1415,11 @@ if(/error_description=/.test(__h0)){
 
 /* ----- calendars + picture follow the account (cloud) ----- */
 Storage.prototype.setItem=function(k,v){
- const isCal=this===localStorage&&k===CAL_KEY,prev=isCal?localStorage.getItem(k):null;
+ const isLocal=this===localStorage,isCal=isLocal&&k===CAL_KEY,isAccountSetting=isLocal&&ACCOUNT_KEYS.includes(String(k)),prev=(isCal||isAccountSetting)?localStorage.getItem(k):null;
  rawSet.apply(this,arguments);
- if(isCal&&!applying){
-  if(me){rawSet.call(localStorage,DIRTY_KEY,'1');if(calLoaded)schedulePush()}
-  else if(v!==prev)localStorage.removeItem(OWNER_KEY); /* edits made while signed out belong to the guest, not to the previous account */
+ if(!applying&&(isCal||isAccountSetting)){
+  if(me){if(isCal)rawSet.call(localStorage,DIRTY_KEY,'1');if(calLoaded)schedulePush()}
+  else if(v!==prev)localStorage.removeItem(OWNER_KEY); /* guest edits are not copied to the previous account */
  }
 };
 const isPristine=c=>Array.isArray(c)&&c.length===1&&c[0].id==='default'&&c[0].name==='My Calendar'&&!c[0].description&&!(c[0].bets||[]).length;
@@ -1428,7 +1429,9 @@ async function pushCals(){
  const snap=localStorage.getItem(CAL_KEY);let cals;try{cals=JSON.parse(snap)}catch(e){return false}
  if(!Array.isArray(cals)||!cals.length)return false;
  const ts=new Date().toISOString();
- const {error}=await sb.from('user_data').upsert({user_id:me.id,calendars:cals,calendars_updated_at:ts});
+ const parseLocal=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
+ const settings=parseLocal('degenSettings')||{lang:'en',currency:'USD',country:'US'},presets=parseLocal('degenThemePresets')||[],font=localStorage.getItem('degenFont')||'Bitter';
+ const {error}=await sb.from('user_data').upsert({user_id:me.id,calendars:cals,calendars_updated_at:ts,settings,theme_presets:presets,font});
  if(error){if(missingTable(error))cloudOK=false;console.warn('Calendar sync failed:',error.message);return false}
  cloudMs=Date.parse(ts);
  if(localStorage.getItem(CAL_KEY)===snap)rawSet.call(localStorage,DIRTY_KEY,'0');else schedulePush();
@@ -1448,7 +1451,7 @@ function wipeLocalCals(){
 }
 async function syncDown(){
  const uid=me.id;
- const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar').eq('user_id',uid).maybeSingle();
+ const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar,settings,theme_presets,font').eq('user_id',uid).maybeSingle();
  if(!me||me.id!==uid)return;
  if(error){
   if(missingTable(error)){cloudOK=false;console.warn('Run supabase-setup.sql in your Supabase project to sync calendars and pictures across devices.')}
@@ -1458,6 +1461,15 @@ async function syncDown(){
  /* picture */
  if(data&&isImg(data.avatar)){setAvatar(data.avatar);try{rawSet.call(localStorage,AVK(uid),data.avatar)}catch(e){}}
  else if(avatarUrl){pushAvatar(avatarUrl)}
+ /* account preferences and saved theme presets */
+ applying=true;
+ try{
+  if(data&&data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));
+  if(data&&Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));
+  if(data&&typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);document.documentElement.style.setProperty('--font',data.font==='system-ui'?data.font:`\"${data.font}\"`);const fp=$('font');if(fp)fp.value=data.font}
+ }finally{applying=false}
+ if(data&&data.settings&&typeof data.settings==='object')refreshUI();
+ window.dispatchEvent(new Event('accountpreferenceschange'));
  /* calendars: the account's copy wins, unless this device has newer unsynced edits */
  const owner=localStorage.getItem(OWNER_KEY),dirty=localStorage.getItem(DIRTY_KEY)==='1';
  const cloudCals=data&&Array.isArray(data.calendars)&&data.calendars.length?data.calendars:null;
@@ -1466,15 +1478,19 @@ async function syncDown(){
  else if(!cloudCals){let loc=null;try{loc=JSON.parse(localStorage.getItem(CAL_KEY))}catch(e){} if(!isPristine(loc))await pushCals()} /* brand-new account keeps the calendars made while signed out */
  else await pushCals();
  rawSet.call(localStorage,OWNER_KEY,uid);calLoaded=true;
+ /* Older user_data rows predate settings/presets/font columns; seed only missing fields from this device. */
+ if(data&&(!data.settings||!Array.isArray(data.theme_presets)||!data.font))await pushCals();
 }
 async function refreshFromCloud(){
  if(!me||!calLoaded||!cloudOK||pushTimer||localStorage.getItem(DIRTY_KEY)==='1')return;
  if(window.themeIsDirty&&window.themeIsDirty())return;
- const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar').eq('user_id',me.id).maybeSingle();
+ const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar,settings,theme_presets,font').eq('user_id',me.id).maybeSingle();
  if(error||!data)return;
  if(isImg(data.avatar)&&data.avatar!==avatarUrl)setAvatar(data.avatar);
+ applying=true;try{if(data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));if(Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));if(typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);document.documentElement.style.setProperty('--font',data.font==='system-ui'?data.font:`\"${data.font}\"`);const fp=$('font');if(fp)fp.value=data.font}}finally{applying=false}
+ window.dispatchEvent(new Event('accountpreferenceschange'));
  const t=Date.parse(data.calendars_updated_at)||0;
- if(Array.isArray(data.calendars)&&data.calendars.length&&t>cloudMs){adoptCals(data.calendars);cloudMs=t}
+ if(Array.isArray(data.calendars)&&data.calendars.length&&t>cloudMs){refreshUI();adoptCals(data.calendars);cloudMs=t}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshFromCloud();confirmNow()}});
 addEventListener('pagehide',()=>{if(pushTimer){clearTimeout(pushTimer);pushTimer=0;pushCals()}});
