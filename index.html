@@ -418,7 +418,7 @@ body.no-clouds #clouds{display:none}
     <div class="home-placeholder ai-placeholder"><div class="ai-placeholder-copy"><span>AI Bot Coming Soon</span><small>More Coming Soon</small></div></div>
   </div>
 </main>
-<main id="donateView" hidden><section id="cryptoBox"><h2>Donate Crypto</h2><div id="coins"><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Solana (SOL)"><i class="coin-mark sol-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 10h23l-4 5H5zM9 19h23l-4 5H5zM9 28h23l-4 5H5z"/></svg></i>Solana (SOL)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Litecoin (LTC)"><i aria-hidden="true">Ł</i>Litecoin (LTC)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Ethereum (ETH)"><i class="coin-mark eth-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 8 21l12 7 12-7L20 3zm0 32L8 23l12 7 12-7-12 12z"/></svg></i>Ethereum (ETH)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Bitcoin (BTC)"><i aria-hidden="true">₿</i>Bitcoin (BTC)</button></div><div id="coinInfo" hidden><h3></h3><div id="amtGrid" role="group" aria-label="Donation amount"><button type="button" class="amt" data-amt="1" aria-pressed="false">$1</button><button type="button" class="amt" data-amt="5" aria-pressed="false">$5</button><button type="button" class="amt" data-amt="10" aria-pressed="false">$10</button><button type="button" class="amt" data-amt="25" aria-pressed="false">$25</button><button type="button" class="amt" data-amt="100" aria-pressed="false">$100</button><button type="button" class="amt" data-amt="250" aria-pressed="false">$250</button></div><input id="amtCustom" type="number" min="0.01" max="1000000" step="any" inputmode="decimal" placeholder="Custom Amount" aria-label="Custom Amount"><div id="amtDetail" hidden><div id="amtText"><div class="amt-box" id="coinPrice"></div><button type="button" class="amt-box" id="amtIn"><span id="amtInText"></span><span class="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button><button type="button" class="amt-box" id="addrBox"><span id="addrText"></span><span id="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button></div><aside id="coinQr" aria-label="QR code"><img id="qrImg" alt="" hidden><span id="qrLabel">QR</span></aside></div></div>
+<main id="donateView" hidden><section id="cryptoBox"><h2>Donate Crypto</h2><div id="coins"><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Solana (SOL)"><i class="coin-mark sol-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 10h23l-4 5H5zM9 19h23l-4 5H5zM9 28h23l-4 5H5z"/></svg></i>Solana (SOL)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Litecoin (LTC)"><i aria-hidden="true">Ł</i>Litecoin (LTC)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Ethereum (ETH)"><i class="coin-mark eth-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 8 21l12 7 12-7L20 3zm0 32L8 23l12 7 12-7-12 12z"/></svg></i>Ethereum (ETH)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Bitcoin (BTC)"><i aria-hidden="true">₿</i>Bitcoin (BTC)</button></div><div id="coinInfo" hidden><h3></h3><div id="amtGrid" role="group" aria-label="Donation amount"><button type="button" class="amt" data-amt="1" aria-pressed="false">$1</button><button type="button" class="amt" data-amt="5" aria-pressed="false">$5</button><button type="button" class="amt" data-amt="10" aria-pressed="false">$10</button><button type="button" class="amt" data-amt="25" aria-pressed="false">$25</button><button type="button" class="amt" data-amt="100" aria-pressed="false">$100</button><button type="button" class="amt" data-amt="250" aria-pressed="false">$250</button></div><input id="amtCustom" type="number" min="0.01" max="1000000" step="any" inputmode="decimal" placeholder="Custom Amount" aria-label="Custom Amount"><div id="amtDetail" hidden><div id="amtText"><button type="button" class="amt-box" id="coinPrice"><span id="coinPriceText"></span></button><button type="button" class="amt-box" id="amtIn"><span id="amtInText"></span><span class="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button><button type="button" class="amt-box" id="addrBox"><span id="addrText"></span><span id="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button></div><aside id="coinQr" aria-label="QR code"><img id="qrImg" alt="" hidden><span id="qrLabel">QR</span></aside></div></div>
 </section>
 <style>
 #cryptoBox{max-width:720px;margin:0 auto;padding:24px;border-radius:22px;text-align:center}
@@ -477,9 +477,9 @@ function paint(){
   $d('qrLabel').textContent=sym+' QR';$d('qrLabel').hidden=!!src;
   $d('amtDetail').hidden=!(amount>=MIN_AMT&&amount<=MAX_AMT);
   if($d('amtDetail').hidden)return;
-  $d('coinPrice').textContent=rate?`1 ${sym} = ${fmtUsd(rate)}`:`1 ${sym} = rate unavailable right now`;
+  $d('coinPriceText').textContent=rate?`1 ${sym} = ${fmtUsd(rate)}`:`1 ${sym} = rate unavailable right now`;
   const coinAmt=rate?fmtCoin(amount/rate,DEC[sym]):'';
-  $d('amtInText').textContent=`${fmtUsd(amount)} = `+(rate?`(${coinAmt} ${sym})`:'(rate unavailable)');
+  $d('amtInText').textContent=`${fmtUsd(amount)} = `+(rate?`${coinAmt} ${sym}`:'rate unavailable');
   $d('amtIn').dataset.copy=coinAmt;
   $d('addrText').textContent=WALLETS[sym]||`${name} address`;
 }
@@ -497,17 +497,24 @@ async function copyText(t){
   let ok=false;try{ok=document.execCommand('copy')}catch(e){}
   ta.remove();return ok;
 }
+let copiedToastTimer;
+function showCopiedToast(){
+  let toast=$d('copiedToast');
+  if(!toast){toast=document.createElement('div');toast.id='copiedToast';toast.textContent='Copied to clipboard';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast)}
+  clearTimeout(copiedToastTimer);toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+  copiedToastTimer=setTimeout(()=>{toast.classList.remove('show')},3000);
+}
+$d('coinPrice').onclick=async()=>{
+  const value=$d('coinPriceText').textContent;
+  if(value&&await copyText(value)){showCopiedToast();const box=$d('coinPrice');box.classList.add('copied');clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('copied'),7000)}
+};
 $d('addrBox').onclick=async()=>{
   const w=coin&&WALLETS[coin.sym];
-  if(w)await copyText(w);
-  const box=$d('addrBox');box.classList.add('copied');clearTimeout(copyTimer);
-  copyTimer=setTimeout(()=>box.classList.remove('copied'),7000);
+  if(w&&await copyText(w)){const box=$d('addrBox');box.classList.add('copied');showCopiedToast();clearTimeout(copyTimer);copyTimer=setTimeout(()=>box.classList.remove('copied'),7000)}
 };
 $d('amtIn').onclick=async()=>{
   const v=$d('amtIn').dataset.copy;
-  if(v)await copyText(v);
-  const box=$d('amtIn');box.classList.add('copied');clearTimeout(box._t);
-  box._t=setTimeout(()=>box.classList.remove('copied'),7000);
+  if(v&&await copyText(v)){const box=$d('amtIn');box.classList.add('copied');showCopiedToast();clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('copied'),7000)}
 };
 document.querySelectorAll('#coins .coin').forEach(b=>b.onclick=async()=>{
   const box=$d('coinInfo'),open=b.getAttribute('aria-expanded')!=='true';
@@ -655,14 +662,21 @@ function renderCalendars(){
  let draggingId=null;
  calendars.forEach(c=>{
   const entry=el('div','','calendar-entry'+(c.id===activeCalendar?' active':''));
-  entry.style.background=c.color||'#a9cef5';entry.draggable=false;entry.dataset.calendarId=c.id;
+  const calendarColor=c.theme?.colors?.calendar||c.color||'#a9cef5';
+  entry.style.setProperty('background',calendarColor,'important');entry.style.setProperty('color','#17325c','important');entry.draggable=false;entry.dataset.calendarId=c.id;
   const handle=el('span','','calendar-drag-handle');handle.draggable=true;
   handle.setAttribute('aria-label','Drag to reorder calendar');handle.setAttribute('title','Hold and drag to reorder');
   handle.innerHTML='<svg viewBox="0 0 12 18" aria-hidden="true"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="3" cy="15" r="1.5"/><circle cx="9" cy="15" r="1.5"/></svg>';
   const pick=el('button',c.name,'calendar-select');pick.type='button';pick.title=c.description||c.name;
   pick.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;$('calendarNavMenu').hidden=true;$('calendarNavButton').setAttribute('aria-expanded','false');activeCalendar=c.id;window.activeCalendar=activeCalendar;location.hash='#calendar';bets=c.bets||[];editing=null;window.dispatchEvent(new Event('calendarchange'));render()};
   const menu=el('button','⋯','calendar-menu');menu.type='button';menu.setAttribute('aria-label','Calendar options');
-  menu.onclick=e=>{document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove());const pop=el('div','','calendar-dropdown');const edit=el('button','Edit');edit.type='button';edit.onclick=()=>{pop.remove();openCalendarModal('edit',c)};const duplicate=el('button','Duplicate');duplicate.type='button';duplicate.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();const copy={id:'cal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:(c.name+' copy').slice(0,25),description:c.description||'',color:c.color||'#a9cef5',bets:[],theme:JSON.parse(JSON.stringify(c.theme||{colors:{},winter:false}))};calendars.push(copy);activeCalendar=copy.id;window.calendars=calendars;window.activeCalendar=activeCalendar;bets=[];localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()};const del=el('button','Delete');del.type='button';del.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();if(calendars.length===1){alert('You must keep at least one calendar.');return}if(confirm('Delete "'+c.name+'"? This cannot be undone.')){calendars=calendars.filter(x=>x.id!==c.id);if(activeCalendar===c.id)activeCalendar=calendars[0].id;localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()}};pop.append(edit,duplicate,del);entry.append(pop);const r=entry.getBoundingClientRect();pop.style.position='fixed';pop.style.right='auto';pop.style.left=Math.min(r.right,innerWidth-pop.offsetWidth-8)+'px';pop.style.top=Math.max(8,Math.min(r.top,innerHeight-pop.offsetHeight-8))+'px';let timer;entry.onmouseenter=()=>clearTimeout(timer);entry.onmouseleave=()=>{timer=setTimeout(()=>pop.remove(),200)};e.stopPropagation()};
+  menu.onclick=e=>{document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove());const pop=el('div','','calendar-dropdown');const edit=el('button','Edit');edit.type='button';edit.onclick=()=>{pop.remove();openCalendarModal('edit',c)};const duplicate=el('button','Duplicate');duplicate.type='button';duplicate.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();const copy={id:'cal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:(c.name+' copy').slice(0,25),description:c.description||'',color:c.color||'#a9cef5',bets:[],theme:JSON.parse(JSON.stringify(c.theme||{colors:{},winter:false}))};calendars.push(copy);activeCalendar=copy.id;window.calendars=calendars;window.activeCalendar=activeCalendar;bets=[];localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()};const del=el('button','Delete');del.type='button';del.onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;pop.remove();if(calendars.length===1){alert('You must keep at least one calendar.');return}if(confirm('Delete "'+c.name+'"? This cannot be undone.')){calendars=calendars.filter(x=>x.id!==c.id);if(activeCalendar===c.id)activeCalendar=calendars[0].id;localStorage.setItem(CALS,JSON.stringify(calendars));load();window.dispatchEvent(new Event('calendarchange'));render()}};const actionIcons=[
+   '<svg viewBox="0 0 24 24"><path d="M4 20h4l11.2-11.2a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.8 6.2 4 4M4 20l4-1"/></svg>',
+   '<svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="12" height="16" rx="2.2"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))"/></svg>',
+   '<svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2m4 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>'
+  ];
+  [edit,duplicate,del].forEach((btn,i)=>{btn.classList.add('calendar-action-btn');const icon=el('span','','calendar-action-icon');icon.setAttribute('aria-hidden','true');icon.innerHTML=actionIcons[i];btn.insertBefore(icon,btn.firstChild)});
+  pop.append(edit,duplicate,del);pop.style.position='fixed';pop.style.zIndex='10000';pop.style.minWidth='116px';pop.style.maxWidth='min(220px,calc(100vw - 16px))';pop.style.boxSizing='border-box';document.body.append(pop);const r=menu.getBoundingClientRect();const w=pop.getBoundingClientRect().width,h=pop.getBoundingClientRect().height;const preferredLeft=r.right+8;const left=preferredLeft+w<=innerWidth-8?preferredLeft:Math.max(8,r.left-w-8);const top=Math.max(8,Math.min(r.bottom+4,innerHeight-h-8));pop.style.left=left+'px';pop.style.top=top+'px';let timer;const close=()=>{timer=setTimeout(()=>pop.remove(),220)};entry.onmouseenter=()=>clearTimeout(timer);entry.onmouseleave=close;pop.onmouseenter=()=>clearTimeout(timer);pop.onmouseleave=close;e.stopPropagation()};
   handle.addEventListener('dragstart',e=>{draggingId=c.id;entry.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);const r=entry.getBoundingClientRect();e.dataTransfer.setDragImage(entry,Math.min(e.clientX-r.left,r.width/2),Math.min(e.clientY-r.top,r.height/2));requestAnimationFrame(()=>entry.classList.add('dragging-active'))});
   handle.addEventListener('dragend',()=>{draggingId=null;host.querySelectorAll('.calendar-entry').forEach(x=>x.classList.remove('dragging','dragging-active','drop-before','drop-after'))});
   entry.append(handle,pick,menu);host.append(entry);
@@ -690,7 +704,7 @@ window.renderCalendars=renderCalendars;
 function openCalendarModal(mode,c=null){calendarEdit=mode==='edit'?c:null;$('calendarModalTitle').textContent=calendarEdit?'Edit calendar':'Create a calendar';$('calendarName').value=c?.name||'';$('calendarDescription').value=c?.description||'';$('calendarColor').value=c?.color||'#a9cef5';$('calendarModal').hidden=false;$('calendarName').focus()}
 $('brandHome').onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;location.hash='#home';};$('topHome').onclick=e=>{e.preventDefault();if(window.canLeaveTheme&&!window.canLeaveTheme())return;location.hash='#home';};$('profileButton').onclick=()=>{const menu=$('profileMenu');menu.hidden=!menu.hidden;$('profileButton').setAttribute('aria-expanded',String(!menu.hidden))};document.addEventListener('click',e=>{if(!e.target.closest('#profileWrap')){$('profileMenu').hidden=true;$('profileButton').setAttribute('aria-expanded','false')}});$('brandHome').setAttribute('role','link');$('brandHome').setAttribute('aria-label','Degen Tracker home');$('brandHome').setAttribute('tabindex','0');$('brandHome').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.canLeaveTheme&&!window.canLeaveTheme())return;location.hash='#home'}};$('calendarNavButton').onclick=e=>{e.stopPropagation();const menu=$('calendarNavMenu');menu.hidden=!menu.hidden;$('calendarNavButton').setAttribute('aria-expanded',String(!menu.hidden))};document.addEventListener('click',e=>{if(!e.target.closest('#calendarNavWrap')){$('calendarNavMenu').hidden=true;$('calendarNavButton').setAttribute('aria-expanded','false')}});$('createCalendar').onclick=()=>{if(window.canLeaveTheme&&!window.canLeaveTheme())return;$('calendarNavMenu').hidden=true;$('calendarNavButton').setAttribute('aria-expanded','false');openCalendarModal('create')};$('modalDiscard').onclick=()=>{$('calendarModal').hidden=true;calendarEdit=null};
 $('modalConfirm').onclick=()=>{const name=$('calendarName').value.trim(),description=$('calendarDescription').value.trim(),color=$('calendarColor').value;if(!name||name.length>25||!/^\p{L}+(?:[ \p{L}]*\p{L})?$/u.test(name)){alert('Enter a name using 1–25 letters.');$('calendarName').focus();return}if(calendarEdit){calendarEdit.name=name;calendarEdit.description=description;calendarEdit.color=color;calendarEdit.theme=calendarEdit.theme||{colors:{},winter:false};calendarEdit.theme.colors=calendarEdit.theme.colors||{};calendarEdit.theme.colors.calendar=color}else{calendars.push({id:'cal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,description,color,bets:[],theme:{colors:{calendar:color},winter:false}});activeCalendar=calendars[calendars.length-1].id;window.activeCalendar=activeCalendar;window.dispatchEvent(new Event('calendarchange'));bets=[];editing=null}localStorage.setItem(CALS,JSON.stringify(calendars));const colorId=calendarEdit?calendarEdit.id:calendars[calendars.length-1].id;$('calendarModal').hidden=true;calendarEdit=null;render();window.dispatchEvent(new CustomEvent('calendarcolor',{detail:{id:colorId}}))};
-$('calendarModal').addEventListener('click',e=>{if(e.target===$('calendarModal'))$('modalDiscard').click()});document.addEventListener('click',e=>{if(!e.target.closest('.calendar-entry'))document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove())});
+$('calendarModal').addEventListener('click',e=>{if(e.target===$('calendarModal'))$('modalDiscard').click()});document.addEventListener('click',e=>{if(!e.target.closest('.calendar-entry')&&!e.target.closest('.calendar-dropdown'))document.querySelectorAll('.calendar-dropdown').forEach(x=>x.remove())});
 function render(){
   document.documentElement.lang=cfg.lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -698,7 +712,8 @@ function render(){
   for(const id of ['homeView','calView','setView','donateView'])$(id).hidden=id!==page;renderCalendars();
   const activeCal=calendars.find(c=>c.id===activeCalendar);
   const titleBanner=$('activeCalendarTitle');titleBanner.textContent=activeCal?.name||'Calendar';
-  titleBanner.style.backgroundColor=activeCal?.color||'#a9cef5';titleBanner.style.color='#17325c';
+  const activeCalendarColor=activeCal?.theme?.colors?.calendar||activeCal?.color||'#a9cef5';
+  titleBanner.style.setProperty('background-color',activeCalendarColor,'important');titleBanner.style.setProperty('color','#17325c','important');
   for(const k of ['lang','currency','country'])$(k).value=cfg[k];
   $('stakeLabel').textContent=`${t('stake')} (${symbol()})`;
   $('plLabel').textContent=`${t('pl')} (${symbol()})`;
@@ -2152,3 +2167,35 @@ body.winter .has-winter-snow::after{background:repeating-linear-gradient(115deg,
  .home-dashboard .home-image-link.donations-image-link>img{border-radius:24px!important;clip-path:inset(0 round 24px)!important;-webkit-clip-path:inset(0 round 24px)!important}
 }
 </style>
+
+/* Calendar options popover: render above page layers, outside the scrolling calendar list. */
+.calendar-dropdown{display:flex!important;flex-direction:column!important;gap:2px!important;padding:6px!important;background:#fff!important;color:#17325c!important;border:1px solid #c8d7e8!important;border-radius:10px!important;box-shadow:0 10px 28px #0005!important;overflow:visible!important;white-space:nowrap!important}
+.calendar-dropdown button{display:block!important;width:100%!important;min-height:36px!important;padding:8px 12px!important;text-align:left!important;background:transparent!important;color:#17325c!important;border:0!important;border-radius:6px!important;font:inherit!important;cursor:pointer!important}
+.calendar-dropdown button:hover{background:#eaf2fb!important}
+
+/* Calendar three-dot menu: slimmer panel with more breathing room between actions. */
+.calendar-dropdown{min-width:116px!important;width:116px!important;padding:7px!important;gap:6px!important;border-radius:10px!important}
+.calendar-dropdown button{min-height:38px!important;padding:9px 10px!important;border-radius:7px!important;line-height:1.2!important}
+
+<style id="calendar-menu-match-pfp">
+/* Match the calendar actions popover to the preset/PFP menu dimensions and rhythm. */
+.calendar-dropdown{box-sizing:border-box!important;width:138px!important;min-width:138px!important;max-width:138px!important;padding:6px!important;gap:10px!important}
+.calendar-dropdown button{box-sizing:border-box!important;width:100%!important;min-height:36px!important;padding:9px!important;margin:0!important;line-height:1.2!important;border-radius:6px!important}
+.calendar-dropdown button+button{margin-top:2px!important}
+</style>
+<style id="calendar-menu-final-spacing">
+/* Slightly stronger action labels and clearer separation between menu actions. */
+.calendar-dropdown{gap:13px!important;padding:7px!important}
+.calendar-dropdown button{font-weight:700!important;letter-spacing:.1px!important}
+.calendar-dropdown button+button{margin-top:3px!important}
+</style>
+
+<style id="calendar-action-icons-and-copy-toast">
+.calendar-dropdown{width:138px!important;min-width:138px!important;max-width:138px!important;padding:7px!important;gap:13px!important}
+.calendar-dropdown .calendar-action-btn{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-height:38px!important;padding:9px 7px!important;font-weight:700!important}
+.calendar-action-icon{color:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 19px!important;width:19px!important;height:19px!important;margin-right:2px!important}.calendar-action-icon svg{width:19px!important;height:19px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}.calendar-action-icon svg rect{fill:none!important}.calendar-action-icon svg rect:last-child{fill:var(--c-field,var(--panel))!important}
+#copiedToast{position:fixed;left:50%;bottom:22px;z-index:20000;transform:translate(-50%,90px);opacity:0;pointer-events:none;padding:11px 19px;border-radius:12px;background:#14243a;color:#fff;border:1px solid #4b82b7;box-shadow:0 8px 26px #0005;font:600 14px/1.2 system-ui,sans-serif;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s ease}
+#copiedToast.show{transform:translate(-50%,0);opacity:1}
+</style>
+
+<style id="donation-rate-copy-style">#coinPrice{display:flex;align-items:center;justify-content:flex-start;gap:0;width:100%;text-align:left;cursor:pointer;color:inherit}#coinPriceText{min-width:0;overflow-wrap:anywhere}</style>
