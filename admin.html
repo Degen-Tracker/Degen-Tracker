@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<style>
+body{margin:0;padding:20px;background:#080d25;color:#f1f4ff;font:15px/1.45 Roboto,system-ui,sans-serif}
+main{max-width:720px;margin:auto}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#202b4a;border-radius:10px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+button{border:0;border-radius:8px;padding:8px 14px;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}
+a{color:#8cc4ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Admin</h1>
+<p id="status">Checking access…</p>
+<div id="panel" hidden>
+<h2>Members</h2><div id="members"></div>
+<h2>Latest chat messages</h2><div id="messages"></div>
+</div>
+<p><a href="./">Back to site</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+// The publishable key is meant to be public. Database rules decide who can do what.
+const sb=supabase.createClient('https://amhydnzinvihkifyxchq.supabase.co','sb_publishable_Snkk6FCw64_03tMOhzc9JQ_cONKzJPh');
+const $=id=>document.getElementById(id);
+
+function row(text){
+  const d=document.createElement('div');d.className='row';
+  const s=document.createElement('span');s.textContent=text;
+  d.append(s);return d;
+}
+
+async function load(){
+  const members=await sb.rpc('admin_members');
+  const chat=await sb.from('chat_messages').select('id,user_id,body,created_at').order('created_at',{ascending:false}).limit(50);
+  if(members.error||chat.error){$('status').textContent='Could not load: '+(members.error||chat.error).message;return}
+  const names=new Map(members.data.map(m=>[m.id,m.nickname||m.username]));
+  $('members').replaceChildren(...members.data.map(m=>row(
+    'Nickname: '+(m.nickname||'—')+' · Username: '+(m.username||'—')+' · Joined: '+new Date(m.created_at).toLocaleDateString())));
+  $('messages').replaceChildren(...chat.data.map(msg=>{
+    const d=row((names.get(msg.user_id)||'Unknown')+': '+msg.body);
+    const b=document.createElement('button');b.textContent='Delete';
+    b.onclick=async()=>{
+      if(!confirm('Delete this message?'))return;
+      const {data,error}=await sb.from('chat_messages').delete().eq('id',msg.id).select();
+      if(error||!data.length){alert(error?error.message:'Not deleted. Check the delete rule in Supabase.');return}
+      d.remove();
+    };
+    d.append(b);return d;
+  }));
+}
+
+(async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$('status').textContent='Sign in on the main site first, then reload this page.';return}
+  const {data:isAdmin,error}=await sb.rpc('is_admin');
+  if(error||!isAdmin){$('status').textContent='You don’t have access to this page.';return}
+  $('status').textContent='';$('panel').hidden=false;
+  load();
+})();
+</script>
+</body>
+</html>
