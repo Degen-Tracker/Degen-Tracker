@@ -463,7 +463,7 @@ body.winter{background-image:none!important}
 <label class="sr-only" for="chatInput">Write a message</label>
 <div id="chatLinkWarning" class="chat-link-warning" role="alert" hidden>You cannot send links here</div>
 <div id="chatReplying" class="chat-replying" hidden><span id="chatReplyLabel"></span><button type="button" id="chatCancelReply" aria-label="Cancel reply">×</button></div>
-<div class="chat-compose-bubble"><textarea id="chatInput" maxlength="200" rows="1" placeholder="Say something!" required></textarea><button id="chatSend" type="submit" aria-label="Send message" title="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg></button></div><div class="chat-compose-meta"><span class="chat-online-indicator"><i aria-hidden="true"></i><span><b id="chatOnlineCount">0</b> online</span></span><span id="chatCount" class="chat-count">0 / 200</span></div></form>
+<div class="chat-compose-bubble"><textarea id="chatInput" maxlength="200" rows="1" wrap="off" placeholder="Say something!" required></textarea><button id="chatSend" type="submit" aria-label="Send message" title="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg></button></div><div class="chat-compose-meta"><span class="chat-online-indicator"><i aria-hidden="true"></i><span><b id="chatOnlineCount">0</b> online</span></span><span id="chatCount" class="chat-count">0 / 200</span></div></form>
     <p id="chatStatus" class="chat-status" role="status" aria-live="polite"></p>
   </section>
 <main id="donateView" hidden><section id="cryptoBox"><h2>Donate Crypto</h2><div id="coins"><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Solana (SOL)"><i class="coin-mark sol-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 10h23l-4 5H5zM9 19h23l-4 5H5zM9 28h23l-4 5H5z"/></svg></i>Solana (SOL)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Litecoin (LTC)"><i aria-hidden="true">Ł</i>Litecoin (LTC)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Ethereum (ETH)"><i class="coin-mark eth-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 8 21l12 7 12-7L20 3zm0 32L8 23l12 7 12-7-12 12z"/></svg></i>Ethereum (ETH)</button><button type="button" class="coin" aria-expanded="false" aria-controls="coinInfo" data-coin="Bitcoin (BTC)"><i aria-hidden="true">₿</i>Bitcoin (BTC)</button></div><div id="coinInfo" hidden><h3></h3><div id="amtGrid" role="group" aria-label="Donation amount"><button type="button" class="amt" data-amt="1" aria-pressed="false">$1</button><button type="button" class="amt" data-amt="5" aria-pressed="false">$5</button><button type="button" class="amt" data-amt="10" aria-pressed="false">$10</button><button type="button" class="amt" data-amt="25" aria-pressed="false">$25</button><button type="button" class="amt" data-amt="100" aria-pressed="false">$100</button><button type="button" class="amt" data-amt="250" aria-pressed="false">$250</button></div><input id="amtCustom" type="number" min="0.01" max="1000000" step="any" inputmode="decimal" placeholder="Custom Amount" aria-label="Custom Amount"><div id="amtDetail" hidden><div id="amtText"><button type="button" class="amt-box" id="coinPrice"><span id="coinPriceText"></span></button><button type="button" class="amt-box" id="amtIn"><span id="amtInText"></span><span class="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button><button type="button" class="amt-box" id="addrBox"><span id="addrText"></span><span id="copyIcon" aria-hidden="true"><svg class="ic ic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="var(--c-field,var(--panel))" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ic ic-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="12" height="16" rx="2.2" fill="currentColor"/><rect x="8" y="6.5" width="13" height="15.5" rx="2.2" fill="currentColor" stroke="var(--c-field,var(--panel))" stroke-width="1.6"/></svg></span></button></div><aside id="coinQr" aria-label="QR code"><img id="qrImg" alt="" hidden><span id="qrLabel">QR</span></aside></div></div>
@@ -1620,7 +1620,7 @@ function refreshChatRenderedNames(){
   const nick=el.querySelector('.chat-message-nickname');if(nick)nick.textContent=name+': ';
   const reply=el.querySelector('.chat-reply-button');if(reply)reply.setAttribute('aria-label','Reply to '+name);
   const ref=el.querySelector('.chat-reply-reference');
-  if(ref&&row.reply_to){const original=chatRows.get(String(row.reply_to));if(original)ref.textContent='↳ '+(chatProfiles.get(original.user_id)||'Member')+': '+String(original.body||'').slice(0,90)}
+  if(ref&&row.reply_to){const original=chatRows.get(String(row.reply_to));if(original)ref.textContent=(chatProfiles.get(original.user_id)||'Member')+': '+String(original.body||'').slice(0,90)}
  });
 }
 function syncChatPresenceNames(){
@@ -1658,7 +1658,7 @@ function paintChatMessage(row){
    if(reply){
      const ref=document.createElement('button');ref.type='button';ref.className='chat-reply-reference';
      const replyName=chatProfiles.get(reply.user_id)||'Member';
-     ref.textContent='↳ '+replyName+': '+String(reply.body||'').slice(0,90);
+     ref.textContent=replyName+': '+String(reply.body||'').slice(0,90);
      ref.addEventListener('click',()=>scrollToChatMessage(reply.id));
      line.append(ref);
    }
@@ -1751,8 +1751,8 @@ function resizeChatInput(){
 }
 function resetChatInput(){chatInput.value='';chatInput.style.height='24px';$('chatCount').textContent='0 / 200';chatSend.disabled=true}
 $('chatCancelReply').addEventListener('click',clearChatReply);
-chatInput.addEventListener('input',()=>{const n=chatInput.value.length;$('chatCount').textContent=n+' / 200';chatSend.disabled=!chatInput.value.trim()||!chatUser;resizeChatInput()});
-chatInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!chatSend.disabled)chatForm.requestSubmit()}});
+chatInput.addEventListener('input',()=>{if(/[\r\n]/.test(chatInput.value)){const a=chatInput.selectionStart,b=chatInput.selectionEnd;chatInput.value=chatInput.value.replace(/[\r\n]/g,' ');chatInput.setSelectionRange(a,b)}const n=chatInput.value.length;$('chatCount').textContent=n+' / 200';chatSend.disabled=!chatInput.value.trim()||!chatUser;resizeChatInput()});
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!chatSend.disabled)chatForm.requestSubmit()}});
 chatForm.addEventListener('submit',async e=>{
  e.preventDefault();const body=chatInput.value.trim();if(!body)return;if(!chatUser){chatInput.placeholder='Sign in to chat';return}
  if(chatContainsLink(body)){resetChatInput();showChatLinkWarning();chatInput.focus();return}
@@ -2350,6 +2350,45 @@ body.panel-collapsed #panelToggle{left:0!important}
 })();
 </script>
 
+<style id="chat-reply-quote-tweaks">
+/* Quoted message above a reply: no highlight box, nudged right */
+#chatFeed .chat-reply-reference,
+#chatFeed .chat-reply-reference:hover,
+#chatFeed .chat-reply-reference:focus,
+#chatFeed .chat-reply-reference:active{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#chatFeed .chat-reply-reference{
+  align-self:flex-start;
+  margin-left:12px!important;
+  max-width:calc(100% - 12px)!important;
+}
+/* Reply logo on quoted messages: the reply arrow, mirrored to point right */
+#chatFeed .chat-reply-reference::before{
+  content:"";
+  display:inline-block;
+  width:13px;
+  height:13px;
+  margin-right:5px;
+  vertical-align:-2px;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='matrix(-1 0 0 -1 24 24)' d='M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='matrix(-1 0 0 -1 24 24)' d='M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+/* Sit the quote a little closer to the message under it */
+#chatFeed .chat-reply-reference{min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:-1px!important;line-height:1.45!important}
+/* Same space above the quote as below your message */
+#chatFeed .chat-message{padding-top:8px!important;padding-bottom:8px!important}
+/* "Replying to" box above the chatbox */
+#chatComposer #chatReplying:not([hidden]){background:#263252!important}
+/* Chatbox stays on one line and slides sideways as you type past the edge */
+#publicChatPanel #chatComposer #chatInput{white-space:pre!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+#publicChatPanel #chatComposer #chatInput::-webkit-scrollbar{display:none}
+/* Rounder lit-up box on the screen of the person who was replied to */
+#chatFeed .chat-message.chat-message-replied-in{border-radius:18px!important}
+</style>
 </body>
 <style id="final-feature-card-revamp">
 /* Center the featured Duel headline block in the slide. */
