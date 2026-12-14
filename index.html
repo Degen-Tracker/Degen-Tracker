@@ -656,6 +656,8 @@ $d('amtCustom').addEventListener('input',e=>{
 <div id="pfpModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pfpTitle"><div class="modal-card pfp-card"><button type="button" id="pfpX" aria-label="Close and discard changes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="pfpTitle">Profile picture</h2><div id="pfpView" class="idle" role="button" tabindex="0" aria-label="Choose a new profile picture"><div id="pfpCurrent"></div><img id="pfpCrop" alt="" hidden draggable="false"><div id="pfpHover" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></div></div><div id="pfpZoom" hidden><svg class="zs" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 6.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5 18l4-5.500 2.500 3 3-4.500L19 18z"/></svg><input type="range" id="pfpRange" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><svg class="zl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 6.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5 18l4-5.500 2.500 3 3-4.500L19 18z"/></svg></div><button type="button" id="pfpChange" hidden>Choose a different photo</button><p id="pfpMsg" role="status"></p><div class="dg-actions"><button type="button" id="pfpSave" disabled>Save changes</button><button type="button" id="pfpCancel">Cancel</button></div><input type="file" id="pfpFile" accept="image/*" hidden></div></div>
 <div id="loginModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-label="Log in or create an account"><div class="modal-card login-card"><button type="button" id="loginX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="authSlot"></div></div></div>
 <div id="signoutModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-labelledby="soTitle"><div class="modal-card"><h2 id="soTitle">Are you sure you want to sign out?</h2><p>This can’t be undone.</p><div class="modal-actions"><button type="button" id="soKeep">Keep me signed in</button><button type="button" id="soOut">Sign me out</button></div></div></div>
+<div id="userModal" class="dg-modal cup-modal" hidden role="dialog" aria-modal="true" aria-label="User profile"><div class="modal-card cup-card"><button type="button" id="cupX" class="cup-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cup-left"><div id="cupAvatar" class="cup-avatar"></div><div class="cup-joined"><span>Joined</span><b id="cupJoined">—</b></div></div><div class="cup-right"><div id="cupNick" class="cup-nick"></div><div id="cupUser" class="cup-user"></div><button type="button" id="cupBlock">Block</button></div></div></div>
+<div id="blockModal" class="dg-modal cup-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cbkTitle"><div class="modal-card cbk-card"><button type="button" id="cbkX" class="cup-x" aria-label="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="cbkTitle">Are you sure you want to block <b id="cbkName"></b>?</h2><div class="cbk-actions"><button type="button" id="cbkNo">No</button><button type="button" id="cbkYes">Yes</button></div></div></div>
 <div id="themeQuickActions" hidden aria-label="Unsaved changes"><div id="pendingMsg">Do you want to save changes?</div><button type="button" id="themeQuickDiscard">Discard</button><button type="button" id="themeQuickSave">Save</button></div>
 <script>
 const $=id=>document.getElementById(id),KEY='betCalendar',SET='degenSettings',CALS='degenCalendars';
@@ -1608,7 +1610,7 @@ renderIdentity();
 
 /* ----- Degen Tracker public chat ----- */
 const chatFeed=$('chatFeed'),chatForm=$('chatComposer'),chatInput=$('chatInput'),chatSend=$('chatSend'),chatStatus=$('chatStatus'),chatNotice=$('chatLoginNotice');
-let chatChannel=null,chatUser=null,chatLastSent=0,chatRows=new Map(),chatProfiles=new Map(),chatAvatars=new Map();
+let chatChannel=null,chatUser=null,chatLastSent=0,chatRows=new Map(),chatProfiles=new Map(),chatAvatars=new Map(),chatBlocked=new Set(),chatProfileInfo=new Map();
 const chatSay=(message,isError=false)=>{chatStatus.textContent=message||'';chatStatus.classList.toggle('error',!!isError)};
 const chatTime=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 const chatInitial=name=>(String(name||'M').trim().charAt(0)||'M').toUpperCase();
@@ -1617,18 +1619,25 @@ function refreshChatRenderedNames(){
  chatFeed.querySelectorAll('.chat-message').forEach(el=>{
   const row=chatRows.get(String(el.dataset.messageId));if(!row)return;
   const name=chatProfiles.get(row.user_id);if(!name)return;
-  const nick=el.querySelector('.chat-message-nickname');if(nick)nick.textContent=name+': ';
+  const nick=el.querySelector('.chat-message-nickname');if(nick)setNickLabel(nick,name);
   const reply=el.querySelector('.chat-reply-button');if(reply)reply.setAttribute('aria-label','Reply to '+name);
   const ref=el.querySelector('.chat-reply-reference');
-  if(ref&&row.reply_to){const original=chatRows.get(String(row.reply_to));if(original)ref.textContent=(chatProfiles.get(original.user_id)||'Member')+': '+String(original.body||'').slice(0,90)}
+  if(ref&&row.reply_to){const original=chatRows.get(String(row.reply_to));if(original)ref.textContent=chatRefText(original)}
  });
 }
 function syncChatPresenceNames(){
  if(!chatChannel)return;
  const state=chatChannel.presenceState();let changed=false;
  Object.values(state||{}).flat().forEach(entry=>{
+  // Presence is temporary and must never replace the persistent profile name.
+  // In particular, older clients may publish the placeholder "Member".
   if(entry?.user_id&&typeof entry.nickname==='string'&&entry.nickname.trim()){
-   const value=entry.nickname.trim();if(chatProfiles.get(entry.user_id)!==value){chatProfiles.set(entry.user_id,value);changed=true}
+   const value=entry.nickname.trim();
+   if(value.toLowerCase()==='member')return;
+   const current=chatProfiles.get(entry.user_id);
+   if(!current||current.toLowerCase()==='member'){
+    chatProfiles.set(entry.user_id,value);changed=true;
+   }
   }
  });
  if(changed)refreshChatRenderedNames();
@@ -1658,20 +1667,20 @@ function paintChatMessage(row){
    if(reply){
      const ref=document.createElement('button');ref.type='button';ref.className='chat-reply-reference';
      const replyName=chatProfiles.get(reply.user_id)||'Member';
-     ref.textContent=replyName+': '+String(reply.body||'').slice(0,90);
+     ref.textContent=chatRefText(reply);
      ref.addEventListener('click',()=>scrollToChatMessage(reply.id));
      line.append(ref);
    }
  }
  const body=document.createElement('span');body.className='chat-message-body';
- const nickname=document.createElement('strong');nickname.className='chat-message-nickname';nickname.textContent=name+': ';
+ const nickname=document.createElement('strong');nickname.className='chat-message-nickname';setNickLabel(nickname,name);
  const messageText=document.createElement('span');messageText.className='chat-message-text';messageText.textContent=row.body||'';
  body.append(nickname,messageText);
  line.append(body);
  const replyBtn=document.createElement('button');replyBtn.type='button';replyBtn.className='chat-reply-button';replyBtn.setAttribute('aria-label','Reply to '+name);
  replyBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v2"/></svg>';
  replyBtn.addEventListener('click',()=>setChatReply(row,name));
- wrap.append(line,replyBtn);chatFeed.append(wrap);
+ wrap.append(line,replyBtn);appendChatNode(wrap,row);
 }
 function scrollToChatMessage(id){
  const target=chatFeed.querySelector('[data-message-id="'+CSS.escape(String(id))+'"]');
@@ -1700,7 +1709,15 @@ const chatContainsLink=value=>/(https?:\/\/|ftp:\/\/|www\.|\b[a-z0-9-]+\.(?:com|
 async function enrichChatUsers(rows){
  const ids=[...new Set(rows.map(r=>r.user_id).filter(Boolean))].filter(id=>!chatProfiles.has(id));
  if(!ids.length)return;
- try{const {data}=await sb.from('profiles').select('id,username,nickname').in('id',ids);(data||[]).forEach(p=>chatProfiles.set(p.id,p.nickname||p.username||'Member'));refreshChatRenderedNames()}catch(e){console.warn('Chat profile lookup unavailable:',e.message)}
+ try{
+  const {data,error}=await sb.from('profiles').select('id,username,nickname').in('id',ids);
+  if(error)throw error;
+  (data||[]).forEach(profile=>{
+   const displayName=String(profile.nickname||profile.username||'').trim();
+   if(displayName)chatProfiles.set(profile.id,displayName);
+  });
+  refreshChatRenderedNames();
+ }catch(e){console.warn('Chat profile lookup unavailable:',e.message)}
  try{const {data}=await sb.from('user_data').select('user_id,avatar').in('user_id',ids);(data||[]).forEach(d=>{if(d.avatar)chatAvatars.set(d.user_id,d.avatar)})}catch(e){/* Other members' avatar rows may be private; initials remain as a safe fallback. */}
 }
 async function showChatRows(rows,replace=false){
@@ -1715,7 +1732,7 @@ async function startChat(user){
  const uid=user?.id||null;
  if(chatUser===uid&&chatChannel)return;
  if(chatChannel){await sb.removeChannel(chatChannel);chatChannel=null}
- chatUser=uid;chatRows.clear();chatProfiles.clear();chatAvatars.clear();
+ chatUser=uid;chatRows.clear();chatProfiles.clear();chatAvatars.clear();chatProfileInfo.clear();loadBlocked(uid);
  chatForm.hidden=false;chatInput.disabled=!uid;chatInput.placeholder=uid?'Say something!':'Sign in to chat';chatSend.disabled=true;
  chatFeed.replaceChildren();chatFeed.innerHTML='<div class="chat-loading">Loading messages…</div>';chatSay('');
  const {data,error}=await sb.from('chat_messages').select('id,user_id,body,created_at,reply_to').order('created_at',{ascending:true}).limit(100);
@@ -1728,8 +1745,12 @@ async function startChat(user){
  chatChannel.subscribe(async status=>{
   if(status==='SUBSCRIBED'&&uid){
    let nickname='';
-   try{const {data}=await sb.from('profiles').select('nickname').eq('id',uid).maybeSingle();nickname=String(data?.nickname||'').trim()}catch(e){}
+   try{
+    const {data}=await sb.from('profiles').select('nickname,username').eq('id',uid).maybeSingle();
+    nickname=String(data?.nickname||data?.username||'').trim();
+   }catch(e){}
    if(nickname)chatProfiles.set(uid,nickname);
+   // Keep the presence payload consistent with the persistent profile display name.
    await chatChannel.track({user_id:uid,nickname:nickname||'Member'});
    refreshChatRenderedNames();
   }else if(status==='SUBSCRIBED'){updateChatOnlineCount();syncChatPresenceNames()}
@@ -1771,6 +1792,115 @@ chatForm.addEventListener('submit',async e=>{
   if(original)original.classList.add('chat-message-replied-out');
  }
 });
+/* ----- Blocking + profile popup (blocking is client-side: it only changes what the blocker sees) ----- */
+const blockKey=uid=>'degenBlocked:'+uid;
+function loadBlocked(uid){chatBlocked=new Set();if(!uid)return;try{const a=JSON.parse(localStorage.getItem(blockKey(uid))||'[]');if(Array.isArray(a))a.forEach(x=>chatBlocked.add(String(x)))}catch(e){}}
+function saveBlocked(){if(!chatUser)return;try{localStorage.setItem(blockKey(chatUser),JSON.stringify([...chatBlocked]))}catch(e){}}
+function isBlocked(uid){return !!uid&&chatBlocked.has(String(uid))}
+function chatRefText(r){return isBlocked(r.user_id)?'Blocked message':(chatProfiles.get(r.user_id)||'Member')+': '+String(r.body||'').slice(0,90)}
+function setNickLabel(el,name){
+ el.replaceChildren();
+ const n=document.createElement('span');n.className='chat-message-name';n.textContent=name;
+ n.tabIndex=0;n.setAttribute('role','button');n.setAttribute('aria-label','View profile of '+name);
+ el.append(n,document.createTextNode(': '));
+}
+const BLOCK_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>';
+function makeBlockedGroup(){
+ const g=document.createElement('div');g.className='chat-blocked-group';
+ const row=document.createElement('div');row.className='chat-blocked-row';
+ row.innerHTML=BLOCK_ICON+'<span class="chat-blocked-text"></span><span class="chat-blocked-dash" aria-hidden="true">\u2014</span>';
+ const t=document.createElement('button');t.type='button';t.className='chat-blocked-toggle';t.textContent='Show';t.setAttribute('aria-expanded','false');
+ row.append(t);
+ const items=document.createElement('div');items.className='chat-blocked-items';items.hidden=true;
+ g.append(row,items);
+ t.addEventListener('click',()=>{const open=items.hidden;items.hidden=!open;t.textContent=open?'Hide':'Show';t.setAttribute('aria-expanded',String(open))});
+ chatFeed.append(g);return g;
+}
+function updateBlockedGroup(g){const n=g.querySelector('.chat-blocked-items').children.length;g.querySelector('.chat-blocked-text').textContent=n+(n===1?' blocked message':' blocked messages')}
+function appendChatNode(wrap,row){
+ if(!isBlocked(row.user_id)){chatFeed.append(wrap);return}
+ let g=chatFeed.lastElementChild;
+ if(!g||!g.classList.contains('chat-blocked-group'))g=makeBlockedGroup();
+ g.querySelector('.chat-blocked-items').append(wrap);
+ updateBlockedGroup(g);
+}
+function rerenderChat(){
+ if(!chatRows.size)return;
+ const fromBottom=chatFeed.scrollHeight-chatFeed.scrollTop;
+ const rows=[...chatRows.values()];
+ chatRows.clear();chatFeed.replaceChildren();
+ rows.forEach(paintChatMessage);
+ chatFeed.scrollTop=chatFeed.scrollHeight-fromBottom;
+}
+
+const userModal=$('userModal'),blockModal=$('blockModal');
+let popUid=null,pendingBlock=null;
+async function getChatProfile(uid){
+ if(chatProfileInfo.has(uid))return chatProfileInfo.get(uid);
+ let info=null;
+ try{
+  let r=await sb.from('profiles').select('id,username,nickname,created_at').eq('id',uid).maybeSingle();
+  if(r.error)r=await sb.from('profiles').select('id,username,nickname').eq('id',uid).maybeSingle();
+  info=r.data||null;
+ }catch(e){}
+ if(info)chatProfileInfo.set(uid,info);
+ return info;
+}
+function paintUserPopup(uid,info,fallback){
+ $('cupNick').textContent=String((info&&(info.nickname||info.username))||fallback||'Member');
+ $('cupUser').textContent=info&&info.username?info.username:'';
+ $('cupJoined').textContent=info&&info.created_at?fmtDate(info.created_at):'\u2014';
+ fillAv($('cupAvatar'),uid===chatUser?avatarUrl:(chatAvatars.get(uid)||''));
+ const btn=$('cupBlock');
+ btn.hidden=!(chatUser&&uid!==chatUser);
+ btn.textContent=isBlocked(uid)?'Unblock':'Block';
+}
+async function openUserPopup(uid){
+ if(!uid)return;
+ popUid=uid;
+ const fallback=chatProfiles.get(uid)||'Member';
+ paintUserPopup(uid,chatProfileInfo.get(uid),fallback);
+ blockModal.hidden=true;userModal.hidden=false;$('cupX').focus();
+ if(!chatProfileInfo.has(uid)){
+  const info=await getChatProfile(uid);
+  if(popUid===uid&&!userModal.hidden)paintUserPopup(uid,info,fallback);
+ }
+}
+function closeUserPopup(){userModal.hidden=true;popUid=null}
+function closeBlockPopup(){blockModal.hidden=true;pendingBlock=null}
+chatFeed.addEventListener('click',e=>{
+ const n=e.target.closest('.chat-message-name');if(!n)return;
+ const art=n.closest('.chat-message');const row=art&&chatRows.get(String(art.dataset.messageId));
+ if(row)openUserPopup(row.user_id);
+});
+chatFeed.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const n=e.target.closest&&e.target.closest('.chat-message-name');if(!n)return;
+ e.preventDefault();n.click();
+});
+$('cupX').addEventListener('click',closeUserPopup);
+userModal.addEventListener('click',e=>{if(e.target===userModal)closeUserPopup()});
+$('cupBlock').addEventListener('click',()=>{
+ const uid=popUid;if(!uid||!chatUser||uid===chatUser)return;
+ if(isBlocked(uid)){chatBlocked.delete(String(uid));saveBlocked();closeUserPopup();rerenderChat();return}
+ const info=chatProfileInfo.get(uid);
+ pendingBlock={uid,name:String((info&&info.username)||chatProfiles.get(uid)||'this user')};
+ $('cbkName').textContent=pendingBlock.name;
+ userModal.hidden=true;blockModal.hidden=false;$('cbkNo').focus();
+});
+$('cbkYes').addEventListener('click',()=>{
+ if(pendingBlock&&chatUser){chatBlocked.add(String(pendingBlock.uid));saveBlocked()}
+ popUid=null;closeBlockPopup();rerenderChat();
+});
+$('cbkNo').addEventListener('click',()=>{popUid=null;closeBlockPopup()});
+$('cbkX').addEventListener('click',()=>{popUid=null;closeBlockPopup()});
+blockModal.addEventListener('click',e=>{if(e.target===blockModal){popUid=null;closeBlockPopup()}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!blockModal.hidden){popUid=null;closeBlockPopup()}
+ else if(!userModal.hidden)closeUserPopup();
+});
+
 async function syncChatSession(session){await startChat(session?.user||null)}
 if(sb){sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>syncChatSession(session),0)});sb.auth.getSession().then(({data})=>syncChatSession(data?.session||null))}else{chatFeed.innerHTML='<div class="chat-empty">Chat is unavailable right now.</div>';chatInput.disabled=true;chatInput.placeholder='Sign in to chat'};
 
@@ -3668,4 +3798,51 @@ html,body{max-width:100%;overflow-x:clip!important}
   margin:0!important;
   padding:0!important;
 }
+</style>
+
+<style id="chat-user-popup-and-block">
+/* Hoverable names */
+#chatFeed .chat-message-name{cursor:pointer}
+#chatFeed .chat-message-name:hover,#chatFeed .chat-message-name:focus-visible{text-decoration:underline!important;text-underline-offset:2px;outline:none}
+
+/* Blocked messages: icon, count, em dash, Show/Hide link */
+#chatFeed .chat-blocked-group{width:100%;display:flex;flex-direction:column;gap:3px}
+#chatFeed .chat-blocked-row{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 6px;border-radius:9px;color:#f1f4ff;font-size:.92rem;line-height:1.45;transition:background-color .14s ease}
+#chatFeed .chat-blocked-row:hover{background:#263252}
+#chatFeed .chat-blocked-row svg{width:18px;height:18px;flex:0 0 18px;opacity:.85}
+#chatFeed .chat-blocked-text{opacity:.92}
+#chatFeed .chat-blocked-dash{opacity:.55}
+#chatFeed .chat-blocked-toggle{min-width:0!important;min-height:0!important;width:auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#aab9d6!important;font:inherit;font-weight:600;cursor:pointer;filter:none!important}
+#chatFeed .chat-blocked-toggle:hover,#chatFeed .chat-blocked-toggle:focus-visible{text-decoration:underline;color:#fff!important;border:0!important}
+#chatFeed .chat-blocked-items{display:flex;flex-direction:column;gap:3px;width:100%}
+#chatFeed .chat-blocked-items[hidden]{display:none!important}
+
+/* Popups: centered, background slightly blurred */
+.cup-modal{background:rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.cup-modal[hidden]{display:none!important}
+.cup-x{position:absolute!important;top:10px!important;right:12px!important;width:36px!important;min-width:0!important;height:36px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:inherit!important;display:grid;place-items:center;cursor:pointer;opacity:.7;filter:none!important}
+.cup-x:hover,.cup-x:focus-visible{opacity:1;background:transparent!important;border:0!important;filter:none!important}
+.cup-x svg{width:22px;height:22px}
+
+.dg-modal .cup-card{width:min(420px,100%);display:flex;align-items:flex-start;gap:22px;padding:28px 26px 26px}
+.cup-left{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cup-avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#c9d8ea}
+.cup-avatar img,.cup-avatar svg{display:block;width:100%;height:100%;object-fit:cover}
+.cup-joined{display:flex;flex-direction:column;font-size:12px;line-height:1.35;opacity:.75}
+.cup-joined b{font-weight:700}
+.cup-right{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px}
+.cup-nick{max-width:100%;padding:7px 16px;border-radius:999px;background:rgba(127,140,160,.24);font-weight:800;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cup-user{max-width:100%;min-height:1.4em;padding-left:4px;font-size:14px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cupBlock{margin-top:6px;width:100%!important;min-width:0!important;min-height:42px!important;border:0!important;border-radius:12px!important;background:#dc2626!important;color:#fff!important;font-weight:700;cursor:pointer}
+#cupBlock[hidden]{display:none!important}
+
+/* Confirm popup: smaller than the profile popup */
+.dg-modal .cbk-card{width:min(300px,100%);padding:34px 22px 20px;text-align:center}
+.cbk-card h2{margin:0 0 18px;font-size:16px;line-height:1.4;padding:0 6px;overflow-wrap:anywhere}
+#cbkX{top:6px!important;right:8px!important;width:28px!important;height:28px!important}
+#cbkX svg{width:18px;height:18px}
+.cbk-actions{display:flex;gap:12px}
+.cbk-actions button{flex:1;min-width:0!important;min-height:42px!important;border:0!important;border-radius:12px!important;color:#fff!important;font-weight:700;cursor:pointer}
+#cbkNo{background:#dc2626!important}
+#cbkYes{background:#16a34a!important}
 </style>
