@@ -6,54 +6,161 @@
 <meta name="robots" content="noindex">
 <title>Admin</title>
 <style>
-body{margin:0;padding:20px;background:#080d25;color:#f1f4ff;font:15px/1.45 Roboto,system-ui,sans-serif}
-main{max-width:720px;margin:auto}
-.row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#202b4a;border-radius:10px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
-button{border:0;border-radius:8px;padding:8px 14px;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}
-a{color:#8cc4ff}
+:root{--bg:#080d25;--panel:#202b4a;--panel2:#2a3760;--ink:#f1f4ff;--mute:#9aa6cc;--line:#34426f;--sel:#8cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Roboto,system-ui,sans-serif}
+a{color:var(--sel)}
+button{font:inherit}
+
+/* Layout: the left tab panel stays on screen while the page scrolls */
+#shell{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
+#side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:6px;padding:18px 12px;background:#0d1433;border-right:1px solid var(--line)}
+#side h1{margin:0 6px 12px;font-size:20px}
+#side .tab{display:block;width:100%;text-align:left;padding:10px 14px;border:3px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font-weight:500;cursor:pointer}
+#side .tab:hover{background:var(--panel)}
+#side .tab[aria-pressed=true]{border-color:var(--sel);font-weight:700;background:var(--panel)}
+#side .back{margin:auto 6px 0}
+#content{padding:24px;min-width:0}
+#content-inner{max-width:760px;margin:0 auto}
+h2{margin:0 0 14px;font-size:26px}
+#status{color:var(--mute);margin:0 0 14px}
+section[hidden]{display:none}
+
+/* Profile bubbles */
+.pbubble{background:var(--panel);border-radius:16px;margin:0 0 10px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.phead:hover{background:var(--panel2)}
+.phead:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#3b4b80;display:grid;place-items:center;font-weight:800;font-size:20px}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.pinfo{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.pinfo b{font-size:16px}
+.pinfo span{color:var(--mute);font-size:13px}
+.caret{margin-left:auto;flex:none;transition:transform .15s;color:var(--mute)}
+.pbubble.open>.phead .caret{transform:rotate(180deg)}
+
+/* The second bubble that opens under a profile */
+.detail{margin:0 12px 12px;padding:14px 16px;background:var(--panel2);border-radius:14px}
+.detail[hidden]{display:none}
+.detail .top{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.detail .av{width:64px;height:64px;font-size:26px}
+.detail h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:10px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+.row .when{display:block;color:var(--mute);font-size:12px}
+.empty{color:var(--mute);margin:6px 0}
+.del{flex:none;border:0;border-radius:8px;padding:8px 14px;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}
+
+@media(max-width:700px){
+  #shell{grid-template-columns:1fr}
+  /* on phones the tab panel becomes a bar pinned to the top, still always visible */
+  #side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;gap:6px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  #side h1{display:none}
+  #side .tab{width:auto;white-space:nowrap}
+  #side .back{margin:0 0 0 auto;white-space:nowrap}
+  #content{padding:16px}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Admin</h1>
-<p id="status">Checking access…</p>
-<div id="panel" hidden>
-<h2>Members</h2><div id="members"></div>
-<h2>Latest chat messages</h2><div id="messages"></div>
+<div id="shell">
+  <nav id="side" aria-label="Admin sections">
+    <h1>Admin</h1>
+    <button type="button" class="tab" data-tab="profiles" aria-pressed="true">Profiles</button>
+    <button type="button" class="tab" data-tab="chat" aria-pressed="false">Chat</button>
+    <a class="back" href="./">Back to site</a>
+  </nav>
+  <main id="content"><div id="content-inner">
+    <p id="status">Checking access…</p>
+    <div id="panel" hidden>
+      <section id="profiles"><h2>Profiles</h2><div id="members"></div></section>
+      <section id="chat" hidden><h2>Latest chat messages</h2><div id="messages"></div></section>
+    </div>
+  </div></main>
 </div>
-<p><a href="./">Back to site</a></p>
-</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 // The publishable key is meant to be public. Database rules decide who can do what.
 const sb=supabase.createClient('https://amhydnzinvihkifyxchq.supabase.co','sb_publishable_Snkk6FCw64_03tMOhzc9JQ_cONKzJPh');
 const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const fmtDate=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString()};
+const fmtTime=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+const safeImg=u=>typeof u==='string'&&/^(data:image\/(png|jpe?g|gif|webp);base64,|https:\/\/)/i.test(u);
 
-function row(text){
-  const d=document.createElement('div');d.className='row';
-  const s=document.createElement('span');s.textContent=text;
-  d.append(s);return d;
+let avatars=new Map(),names=new Map();
+
+function avatar(m){
+  const a=el('div','av'),u=avatars.get(m.id);
+  if(safeImg(u)){const i=el('img');i.alt='';i.src=u;a.append(i)}
+  else a.textContent=(String(m.nickname||m.username||'?').trim().charAt(0)||'?').toUpperCase();
+  return a;
+}
+function info(m,big){
+  const d=el('div','pinfo');
+  d.append(el('b','',m.nickname||'—'),el('span','','Username: '+(m.username||'—')),el('span','','Joined: '+fmtDate(m.created_at)));
+  return d;
+}
+
+function messageRow(msg,label,onGone){
+  const d=el('div','row'),left=el('span');
+  left.textContent=label?label+': '+msg.body:msg.body;
+  left.append(el('span','when',fmtTime(msg.created_at)));
+  d.append(left);
+  const b=el('button','del','Delete');b.type='button';
+  b.onclick=async()=>{
+    if(!confirm('Delete this message?'))return;
+    const {data,error}=await sb.from('chat_messages').delete().eq('id',msg.id).select();
+    if(error||!data.length){alert(error?error.message:'Not deleted. Check the delete rule in Supabase.');return}
+    d.remove();if(onGone)onGone();
+  };
+  d.append(b);return d;
+}
+
+async function fillRecent(box,m){
+  box.replaceChildren(el('p','empty','Loading…'));
+  const {data,error}=await sb.from('chat_messages').select('id,user_id,body,created_at').eq('user_id',m.id).order('created_at',{ascending:false}).limit(10);
+  if(error){box.replaceChildren(el('p','empty','Could not load chats: '+error.message));return}
+  if(!data.length){box.replaceChildren(el('p','empty','No chats yet.'));return}
+  box.replaceChildren(...data.map(msg=>messageRow(msg,'',()=>{if(!box.querySelector('.row'))box.replaceChildren(el('p','empty','No chats yet.'))})));
+}
+
+function profileBubble(m){
+  const wrap=el('div','pbubble');
+  const head=el('button','phead');head.type='button';head.setAttribute('aria-expanded','false');
+  head.append(avatar(m),info(m),el('span','caret','▾'));
+  const detail=el('div','detail');detail.hidden=true;
+  const top=el('div','top');top.append(avatar(m),info(m));
+  const recent=el('div');
+  detail.append(top,el('h3','','Recent chats'),recent);
+  let loaded=false;
+  head.onclick=()=>{
+    const open=detail.hidden;
+    detail.hidden=!open;wrap.classList.toggle('open',open);head.setAttribute('aria-expanded',String(open));
+    if(open&&!loaded){loaded=true;fillRecent(recent,m)}
+  };
+  wrap.append(head,detail);return wrap;
 }
 
 async function load(){
   const members=await sb.rpc('admin_members');
   const chat=await sb.from('chat_messages').select('id,user_id,body,created_at').order('created_at',{ascending:false}).limit(50);
   if(members.error||chat.error){$('status').textContent='Could not load: '+(members.error||chat.error).message;return}
-  const names=new Map(members.data.map(m=>[m.id,m.nickname||m.username]));
-  $('members').replaceChildren(...members.data.map(m=>row(
-    'Nickname: '+(m.nickname||'—')+' · Username: '+(m.username||'—')+' · Joined: '+new Date(m.created_at).toLocaleDateString())));
-  $('messages').replaceChildren(...chat.data.map(msg=>{
-    const d=row((names.get(msg.user_id)||'Unknown')+': '+msg.body);
-    const b=document.createElement('button');b.textContent='Delete';
-    b.onclick=async()=>{
-      if(!confirm('Delete this message?'))return;
-      const {data,error}=await sb.from('chat_messages').delete().eq('id',msg.id).select();
-      if(error||!data.length){alert(error?error.message:'Not deleted. Check the delete rule in Supabase.');return}
-      d.remove();
-    };
-    d.append(b);return d;
-  }));
+  names=new Map(members.data.map(m=>[m.id,m.nickname||m.username]));
+  // Profile pictures live in user_data; if the database hides other people's rows, initials show instead.
+  try{
+    const ids=members.data.map(m=>m.id);
+    const {data}=await sb.from('user_data').select('user_id,avatar').in('user_id',ids);
+    (data||[]).forEach(r=>{if(r.avatar)avatars.set(r.user_id,r.avatar)});
+  }catch(e){}
+  $('members').replaceChildren(...(members.data.length?members.data.map(profileBubble):[el('p','empty','No members yet.')]));
+  $('messages').replaceChildren(...(chat.data.length?chat.data.map(msg=>messageRow(msg,names.get(msg.user_id)||'Unknown')):[el('p','empty','No messages yet.')]));
 }
+
+document.querySelectorAll('#side .tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#side .tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  for(const id of ['profiles','chat'])$(id).hidden=id!==b.dataset.tab;
+  scrollTo({top:0});
+});
 
 (async()=>{
   const {data:{session}}=await sb.auth.getSession();

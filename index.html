@@ -157,8 +157,8 @@ button.day.win{background:var(--c-up);color:var(--c-daytext)}button.day.loss{bac
 @keyframes fall{to{transform:translate(30px,110vh)}}
 @media(prefers-reduced-motion:reduce){#scene i{display:none}}
 body.winter{padding-bottom:52px}</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Oswald:wght@400;700&family=Comic+Neue:wght@400;700&display=swap">
-<style>:root{--font:Bitter}body,button,input,select{font-family:var(--font),Georgia,serif}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Playfair+Display:wght@400;700&family=Fredoka:wght@400;700&family=Chewy&family=Exo+2:wght@400;700&family=MedievalSharp&family=Press+Start+2P&family=UnifrakturCook:wght@700&family=Gochi+Hand&family=Orbitron:wght@400;700&family=Metal+Mania&family=Permanent+Marker&display=swap">
+<style>:root{--font:"gg sans","Noto Sans",system-ui,sans-serif}body,button,input,select{font-family:var(--font)}
 #scene p{top:50px;height:62px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='62'%3E%3Cpath d='M0 16C40 34 90 34 130 25S190 12 210 16' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cg transform='translate(18 24) rotate(15)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%23e8262e'/%3E%3C/g%3E%3Cg transform='translate(52 27) rotate(-8)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%2312a9e8'/%3E%3C/g%3E%3Cg transform='translate(86 29) rotate(12)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%232fa84f'/%3E%3C/g%3E%3Cg transform='translate(122 27) rotate(-15)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%23ffd21f'/%3E%3C/g%3E%3Cg transform='translate(156 23) rotate(8)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%23e8262e'/%3E%3C/g%3E%3Cg transform='translate(188 19) rotate(-10)'%3E%3Crect x='-4' width='8' height='7' fill='%23111'/%3E%3Cellipse cy='16' rx='7' ry='10' fill='%232fa84f'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
 #scene div{left:180px;bottom:0;padding:0 8px}
 @media(max-width:600px){#scene div{left:0}}
@@ -623,7 +623,7 @@ $d('amtCustom').addEventListener('input',e=>{
 <section id="gen"><h3 class="set-title" data-t="general"></h3>
   <label><span data-t="language"></span><select id="lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select></label>
   <label><span data-t="currency"></span><select id="currency"></select></label>
-  <label><span data-t="country"></span><select id="country"></select></label><label><span data-t="font"></span><select id="font"><option>Bitter</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Lora</option><option>Oswald</option><option>Comic Neue</option><option value="system-ui">System</option></select></label>
+  <label><span data-t="country"></span><select id="country"></select></label><label><span data-t="font"></span><select id="font"><option value="gg sans">gg sans</option><option value="Tempo">Tempo</option><option value="Sakura">Sakura</option><option value="Jellybean">Jellybean</option><option value="Modern">Modern</option><option value="Medieval">Medieval</option><option value="8Bit">8Bit</option><option value="Vampyre">Vampyre</option><option value="Monkey Bars">Monkey Bars</option><option value="Mainframe">Mainframe</option><option value="Headbang">Headbang</option><option value="Journal">Journal</option></select></label>
   <p class="backup-row"><button type="button" id="export" data-t="backup"></button><button type="button" id="restoreButton" data-t="restore"></button></p>
   <input type="file" id="import" accept=".json" hidden>
 </section>
@@ -656,7 +656,7 @@ $d('amtCustom').addEventListener('input',e=>{
 <div id="pfpModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pfpTitle"><div class="modal-card pfp-card"><button type="button" id="pfpX" aria-label="Close and discard changes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="pfpTitle">Profile picture</h2><div id="pfpView" class="idle" role="button" tabindex="0" aria-label="Choose a new profile picture"><div id="pfpCurrent"></div><img id="pfpCrop" alt="" hidden draggable="false"><div id="pfpHover" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></div></div><div id="pfpZoom" hidden><svg class="zs" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 6.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5 18l4-5.500 2.500 3 3-4.500L19 18z"/></svg><input type="range" id="pfpRange" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><svg class="zl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 6.8a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5 18l4-5.500 2.500 3 3-4.500L19 18z"/></svg></div><button type="button" id="pfpChange" hidden>Choose a different photo</button><p id="pfpMsg" role="status"></p><div class="dg-actions"><button type="button" id="pfpSave" disabled>Save changes</button><button type="button" id="pfpCancel">Cancel</button></div><input type="file" id="pfpFile" accept="image/*" hidden></div></div>
 <div id="loginModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-label="Log in or create an account"><div class="modal-card login-card"><button type="button" id="loginX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="authSlot"></div></div></div>
 <div id="signoutModal" class="dg-modal" hidden role="dialog" aria-modal="true" aria-labelledby="soTitle"><div class="modal-card"><h2 id="soTitle">Are you sure you want to sign out?</h2><p>This can’t be undone.</p><div class="modal-actions"><button type="button" id="soKeep">Keep me signed in</button><button type="button" id="soOut">Sign me out</button></div></div></div>
-<div id="userModal" class="dg-modal cup-modal" hidden role="dialog" aria-modal="true" aria-label="User profile"><div class="modal-card cup-card"><button type="button" id="cupX" class="cup-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cup-left"><div id="cupAvatar" class="cup-avatar"></div><div class="cup-joined"><span>Joined</span><b id="cupJoined">—</b></div></div><div class="cup-right"><div class="cup-line"><b>Nickname:</b> <span id="cupNick"></span></div><div class="cup-line"><b>Username:</b> <span id="cupUser"></span></div><button type="button" id="cupBlock">Block</button></div></div></div>
+<div id="userModal" class="dg-modal cup-modal" hidden role="dialog" aria-modal="true" aria-label="User profile"><div class="modal-card cup-card"><button type="button" id="cupX" class="cup-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cup-left"><div id="cupAvatar" class="cup-avatar"></div><div class="cup-joined"><span>Joined</span><b id="cupJoined">—</b></div></div><div class="cup-right"><div class="cup-line"><b>Nickname:</b> <span id="cupNick"></span></div><div class="cup-line"><b>Username:</b> <span id="cupUser"></span></div><button type="button" id="cupBlock">Block</button><button type="button" id="cupProfile" hidden>View Profile</button></div></div></div>
 <div id="blockModal" class="dg-modal cup-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cbkTitle"><div class="modal-card cbk-card"><button type="button" id="cbkX" class="cup-x" aria-label="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="cbkTitle">Are you sure you want to block <b id="cbkName"></b>?</h2><div class="cbk-actions"><button type="button" id="cbkNo">No</button><button type="button" id="cbkYes">Yes</button></div></div></div>
 <div id="themeQuickActions" hidden aria-label="Unsaved changes"><div id="pendingMsg">Do you want to save changes?</div><button type="button" id="themeQuickDiscard">Discard</button><button type="button" id="themeQuickSave">Save</button></div>
 <script>
@@ -1009,8 +1009,9 @@ apply();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&$('theme')&&!$('theme').hidden&&!window.canLeaveTheme()){e.preventDefault();e.stopImmediatePropagation()}else if(a&&$('theme')&&!$('theme').hidden&&!window.canLeaveTheme()){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 const pick=$('font');
-const useFont=f=>{document.documentElement.style.setProperty('--font',f==='system-ui'?f:`"${f}"`);pick.value=f};
-let font='Bitter';try{font=localStorage.getItem('degenFont')||font}catch(e){}
+const FONTS={'gg sans':'"gg sans","Noto Sans",system-ui,sans-serif','Tempo':'"Playfair Display",Georgia,serif','Sakura':'"Fredoka","Varela Round",sans-serif','Jellybean':'"Chewy","Comic Sans MS",cursive','Modern':'"Exo 2",system-ui,sans-serif','Medieval':'"MedievalSharp",Georgia,serif','8Bit':'"Press Start 2P",monospace','Vampyre':'"UnifrakturCook","Old English Text MT",serif','Monkey Bars':'"Gochi Hand","Comic Sans MS",cursive','Mainframe':'"Orbitron",system-ui,sans-serif','Headbang':'"Metal Mania",Impact,fantasy','Journal':'"Permanent Marker","Marker Felt",cursive'};
+const useFont=f=>{if(!FONTS[f])f='gg sans';document.documentElement.style.setProperty('--font',FONTS[f]);pick.value=f};
+let font='gg sans';try{font=localStorage.getItem('degenFont')||font}catch(e){}
 useFont(font);
 pick.onchange=()=>{useFont(pick.value);try{localStorage.setItem('degenFont',pick.value)}catch(e){}};
 })();;
@@ -1529,7 +1530,7 @@ async function pushCals(){
  if(!Array.isArray(cals)||!cals.length)return false;
  const ts=new Date().toISOString();
  const parseLocal=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
- const settings=parseLocal('degenSettings')||{lang:'en',currency:'USD',country:'US'},presets=parseLocal('degenThemePresets')||[],font=localStorage.getItem('degenFont')||'Bitter';
+ const settings=parseLocal('degenSettings')||{lang:'en',currency:'USD',country:'US'},presets=parseLocal('degenThemePresets')||[],font=localStorage.getItem('degenFont')||'gg sans';
  const {error}=await sb.from('user_data').upsert({user_id:me.id,calendars:cals,calendars_updated_at:ts,settings,theme_presets:presets,font});
  if(error){if(missingTable(error))cloudOK=false;console.warn('Calendar sync failed:',error.message);return false}
  cloudMs=Date.parse(ts);
@@ -1565,7 +1566,7 @@ async function syncDown(){
  try{
   if(data&&data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));
   if(data&&Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));
-  if(data&&typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);document.documentElement.style.setProperty('--font',data.font==='system-ui'?data.font:`\"${data.font}\"`);const fp=$('font');if(fp)fp.value=data.font}
+  if(data&&typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);useFont(data.font)}
  }finally{applying=false}
  if(data&&data.settings&&typeof data.settings==='object')refreshUI();
  window.dispatchEvent(new Event('accountpreferenceschange'));
@@ -1586,12 +1587,24 @@ async function refreshFromCloud(){
  const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar,settings,theme_presets,font').eq('user_id',me.id).maybeSingle();
  if(error||!data)return;
  if(isImg(data.avatar)&&data.avatar!==avatarUrl)setAvatar(data.avatar);
- applying=true;try{if(data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));if(Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));if(typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);document.documentElement.style.setProperty('--font',data.font==='system-ui'?data.font:`\"${data.font}\"`);const fp=$('font');if(fp)fp.value=data.font}}finally{applying=false}
+ applying=true;try{if(data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));if(Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));if(typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);useFont(data.font)}}finally{applying=false}
  window.dispatchEvent(new Event('accountpreferenceschange'));
  const t=Date.parse(data.calendars_updated_at)||0;
- if(Array.isArray(data.calendars)&&data.calendars.length&&t>cloudMs){refreshUI();adoptCals(data.calendars);cloudMs=t}
+ if(Array.isArray(data.calendars)&&data.calendars.length&&t&&t!==cloudMs){refreshUI();adoptCals(data.calendars);cloudMs=t}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshFromCloud();confirmNow()}});
+/* new bets reach every device on the account: live channel + focus/online/timer fallbacks */
+var cloudChan=null,cloudChanUid=null;
+function watchCloud(){
+ if(!sb||!me||!cloudOK||!sb.channel)return;
+ if(cloudChan&&cloudChanUid===me.id)return;
+ unwatchCloud();
+ try{cloudChanUid=me.id;cloudChan=sb.channel('user-data-'+me.id).on('postgres_changes',{event:'*',schema:'public',table:'user_data',filter:'user_id=eq.'+me.id},()=>refreshFromCloud()).subscribe()}catch(e){cloudChan=null;cloudChanUid=null}
+}
+function unwatchCloud(){try{if(cloudChan&&sb)sb.removeChannel(cloudChan)}catch(e){}cloudChan=null;cloudChanUid=null}
+addEventListener('focus',()=>refreshFromCloud());
+addEventListener('online',()=>refreshFromCloud());
+setInterval(()=>{if(me&&calLoaded)watchCloud();if(!document.hidden)refreshFromCloud()},8000);
 addEventListener('pagehide',()=>{if(pushTimer){clearTimeout(pushTimer);pushTimer=0;pushCals()}});
 function afterLogin(){
  lastUid=me.id;stopWatch();calLoaded=false;closeLogin();
@@ -1603,7 +1616,7 @@ function afterLogin(){
  if(fromConfirm){fromConfirm=false;setTimeout(()=>{if(!location.hash||location.hash==='#'||/access_token/.test(location.hash))location.hash='#settings'},400)}
 }
 function afterLogout(){
- stopWatch();calLoaded=false;clearTimeout(pushTimer);pushTimer=0;cloudMs=0;setAvatar('');
+ stopWatch();unwatchCloud();calLoaded=false;clearTimeout(pushTimer);pushTimer=0;cloudMs=0;setAvatar('');
  if(explicitOut){explicitOut=false;try{if(lastUid)localStorage.removeItem(AVK(lastUid))}catch(e){}wipeLocalCals()}
 }
 renderIdentity();
@@ -1854,8 +1867,10 @@ function paintUserPopup(uid,info,fallback){
  $('cupJoined').textContent=info&&info.created_at?fmtDate(info.created_at):'\u2014';
  fillAv($('cupAvatar'),uid===chatUser?avatarUrl:(chatAvatars.get(uid)||''));
  const btn=$('cupBlock');
- btn.hidden=!(chatUser&&uid!==chatUser);
+ const own=!!(chatUser&&uid===chatUser);
+ btn.hidden=!(chatUser&&!own);
  btn.textContent=isBlocked(uid)?'Unblock':'Block';
+ $('cupProfile').hidden=!own;
 }
 async function openUserPopup(uid){
  if(!uid)return;
@@ -1881,6 +1896,7 @@ chatFeed.addEventListener('keydown',e=>{
  e.preventDefault();n.click();
 });
 $('cupX').addEventListener('click',closeUserPopup);
+$('cupProfile').addEventListener('click',()=>{closeUserPopup();if(typeof go==='function')go('profile');else location.hash='#settings'});
 userModal.addEventListener('click',e=>{if(e.target===userModal)closeUserPopup()});
 $('cupBlock').addEventListener('click',()=>{
  const uid=popUid;if(!uid||!chatUser||uid===chatUser)return;
@@ -3837,8 +3853,10 @@ html,body{max-width:100%;overflow-x:clip!important}
 .cup-user{max-width:100%;min-height:1.4em;padding-left:4px;font-size:14px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cup-line{max-width:100%;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .cup-line b{font-weight:800}
-#cupBlock{margin-top:6px;width:100%!important;min-width:0!important;min-height:42px!important;border:0!important;border-radius:12px!important;background:#dc2626!important;color:#fff!important;font-weight:700;cursor:pointer}
-#cupBlock[hidden]{display:none!important}
+#cupBlock,#cupProfile{margin-top:26px;font-size:18px!important;width:100%!important;min-width:0!important;min-height:42px!important;border:0!important;border-radius:12px!important;background:#dc2626!important;color:#fff!important;font-weight:700;cursor:pointer}
+#cupBlock[hidden],#cupProfile[hidden]{display:none!important}
+#cupProfile{width:100%!important;min-width:0!important;min-height:46px!important;border:0!important;border-radius:12px!important;background:#2563eb!important;color:#fff!important;font-weight:700;cursor:pointer}
+#cupBlock{font-size:18px!important}
 
 /* Confirm popup: smaller than the profile popup */
 .dg-modal .cbk-card{width:min(300px,100%);padding:34px 22px 20px;text-align:center}
