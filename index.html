@@ -648,7 +648,6 @@ $d('amtCustom').addEventListener('input',e=>{
     <span class="theme-choice-label"><span class="winter-snowflake">❄️</span><span>Winter Theme</span></span>
   </button>
 </div>
-<p class="theme-actions"><button type="button" id="resetColors">Reset</button><span id="themeSaveBar"><button type="button" id="saveTheme" disabled>Save</button></span></p>
 <div id="themeLayout"><div><div id="winterRow"><span id="winterIcon" aria-hidden="true">❄️</span><label class="switch"><span data-t="winter"></span><input type="checkbox" role="switch" id="winter"><span class="track" aria-hidden="true"></span></label></div><div id="colors"></div><details id="advanced"><summary>Advanced Options</summary><div id="advancedColors"></div></details></div><aside id="presetPanel"><div id="presetHead"><span>Presets</span></div><div id="presetSlots"></div></aside></div></section></div></main>
 </div>
 <footer id="siteFooter"><p class="mute" id="help">If gambling stops feeling fun, call or text 1-800-GAMBLER.</p><div class="foot-cols"><div><b>Legal</b><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a></div><div><b>Community</b><a class="foot-discord" href="https://discord.com/invite/j5vbyYXeUC" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.4A17 17 0 0 0 15 4l-.5 1.1a16 16 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.4C2 9.500 1.300 13.400 1.600 17.300A17 17 0 0 0 6.900 20l1.1-1.800-1.7-.8.400-.3a12 12 0 0 0 10.600 0l.4.300-1.7.800 1.1 1.800a17 17 0 0 0 5.300-2.700c.4-4.500-.700-8.400-3.100-11.900zM8.500 14.900c-1 0-1.900-1-1.900-2.100s.800-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.9 2.100zm7 0c-1 0-1.900-1-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.9 2.100z"/></svg></a></div></div></footer>
@@ -934,13 +933,13 @@ const changed=k=>value(k).toLowerCase()!==defaults[k].toLowerCase();
 const anyChanged=()=>list.some(([k])=>changed(k));
 const updateQuickActions=()=>{window.dispatchEvent(new Event('pendingchange'))};window.themeIsDirty=()=>themeDirty;
 const sig=t=>JSON.stringify([list.map(([k])=>String((t.colors&&t.colors[k])||defaults[k]).toLowerCase()),!!t.winter,t.clouds!==false]);
-const save=()=>{themeDirty=sig(th)!==sig(themeBaseline);$('saveTheme').disabled=!themeDirty;updateQuickActions()};
-const commitTheme=()=>{try{const c=window.calendars?.find(x=>x.id===window.activeCalendar);if(c){c.theme=JSON.parse(JSON.stringify(th));c.color=th.colors?.calendar||defaults.calendar;localStorage.setItem('degenCalendars',JSON.stringify(window.calendars));themeBaseline=JSON.parse(JSON.stringify(th));themeDirty=false;$('saveTheme').disabled=true;updateQuickActions();if(window.renderCalendars)window.renderCalendars();const banner=$('activeCalendarTitle');if(banner){banner.style.setProperty('background-color',c.theme?.colors?.calendar||c.color||'#a9cef5','important');banner.style.setProperty('color','#17325c','important')}return true}}catch(e){}return false};
-window.canLeaveTheme=()=>{const onTheme=!$('setView').hidden;if(onTheme&&themeDirty){alert('Please click Save in Themes before leaving.');return false}return true};
-$('saveTheme').onclick=()=>{if(commitTheme())apply()};
-$('themeQuickSave').onclick=()=>{if(themeDirty&&commitTheme())apply()};
-$('themeQuickDiscard').onclick=()=>{if(!themeDirty)return;th=JSON.parse(JSON.stringify(themeBaseline));themeDirty=false;$('saveTheme').disabled=true;apply();updateQuickActions()};
-if('IntersectionObserver' in window){const saveObserver=new IntersectionObserver(entries=>{saveButtonVisible=entries[0]?.isIntersecting??false;updateQuickActions()},{threshold:0.15});saveObserver.observe($('saveTheme'))}else{const checkSaveVisibility=()=>{const r=$('saveTheme').getBoundingClientRect();saveButtonVisible=r.top<innerHeight&&r.bottom>0;updateQuickActions()};window.addEventListener('scroll',checkSaveVisibility,{passive:true});window.addEventListener('resize',checkSaveVisibility)}
+const save=()=>{commitTheme();themeDirty=false};
+const commitTheme=()=>{try{const c=window.calendars?.find(x=>x.id===window.activeCalendar);if(c){c.theme=JSON.parse(JSON.stringify(th));c.color=th.colors?.calendar||defaults.calendar;localStorage.setItem('degenCalendars',JSON.stringify(window.calendars));themeBaseline=JSON.parse(JSON.stringify(th));themeDirty=false;updateQuickActions();if(window.renderCalendars)window.renderCalendars();const banner=$('activeCalendarTitle');if(banner){banner.style.setProperty('background-color',c.theme?.colors?.calendar||c.color||'#a9cef5','important');banner.style.setProperty('color','#17325c','important')}return true}}catch(e){}return false};
+window.canLeaveTheme=()=>true;
+
+
+
+
 const scene=$('scene');
 for(let n=0;n<60;n++){const f=document.createElement('i'),z=3+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;scene.append(f)}
 const ground=document.createElement('div');ground.id='ground';ground.setAttribute('aria-hidden','true');ground.hidden=true;$('siteFooter').prepend(ground);
@@ -952,7 +951,7 @@ const hasCustom=()=>Object.keys(th.colors||{}).some(k=>k!=='calendar');
 const nonDefault=()=>list.some(([k])=>k!=='calendar'&&changed(k))||!!th.winter||th.clouds===false;
 function updateResetStates(){
   for(const [k,parts] of controls){parts.reset.disabled=!changed(k)||(k==='cloud'&&th.clouds===false)}
-  $('resetColors').disabled=!nonDefault();
+
 }
 function apply(){
   for(const [k,,d] of list){const v=value(k);document.documentElement.style.setProperty('--c-'+k,v);const parts=controls.get(k);if(parts&&parts.input.value!==v)parts.input.value=v}
@@ -975,7 +974,7 @@ $('originalTheme').onclick=()=>{if(th.winter||hasCustom()){th={...th,colors:keep
 $('winterTheme').onclick=()=>{if(!th.winter||hasCustom()){th={...th,colors:keepCal(),winter:true};save();apply()}};
 $('winter').onchange=e=>{th.winter=e.target.checked;save();apply()};
 $('cloudsSwitch').onchange=e=>{th.clouds=e.target.checked;save();apply()};
-$('resetColors').onclick=()=>{if(!nonDefault())return;th={...th,colors:keepCal(),winter:false,clouds:true};save();apply()};
+
 function persistPresets(){try{localStorage.setItem(PRESETS,JSON.stringify(presets))}catch(e){}}
 let presetSlot=null,presetLoadSlot=null,presetUpdateSlot=null;
 function renderPresets(){
@@ -1004,7 +1003,7 @@ $('presetModal').addEventListener('click',e=>{if(e.target===$('presetModal'))$('
 $('presetLoadModal').addEventListener('click',e=>{if(e.target===$('presetLoadModal'))$('presetDontLoad').click()});
 $('presetUpdateModal').addEventListener('click',e=>{if(e.target===$('presetUpdateModal'))$('presetUpdateCancel').click()});
 document.addEventListener('click',e=>{if(!e.target.closest('.preset-wrap'))$('presetSlots').querySelectorAll('.preset-menu').forEach(m=>m.remove())});
-window.addEventListener('calendarchange',()=>{th={...activeTheme(),colors:{...(activeTheme().colors||{})}};themeBaseline=JSON.parse(JSON.stringify(th));themeDirty=false;$('saveTheme').disabled=true;apply();updateQuickActions()});renderPresets();
+window.addEventListener('calendarchange',()=>{th={...activeTheme(),colors:{...(activeTheme().colors||{})}};themeBaseline=JSON.parse(JSON.stringify(th));themeDirty=false;apply();updateQuickActions()});renderPresets();
 const tabs=document.querySelectorAll('[data-tab]');
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));$(b.dataset.tab).scrollIntoView({behavior:'smooth',block:'start'})});
 apply();
@@ -1585,15 +1584,17 @@ async function syncDown(){
  if(data&&(!data.settings||!Array.isArray(data.theme_presets)||!data.font))await pushCals();
 }
 async function refreshFromCloud(){
- if(!me||!calLoaded||!cloudOK||pushTimer||localStorage.getItem(DIRTY_KEY)==='1')return;
+ if(!me||!calLoaded||!cloudOK||pushTimer)return;
+ if(localStorage.getItem(DIRTY_KEY)==='1'){await pushCals();return} /* retry a failed upload so it can't block updates */
  if(window.themeIsDirty&&window.themeIsDirty())return;
  const {data,error}=await sb.from('user_data').select('calendars,calendars_updated_at,avatar,settings,theme_presets,font').eq('user_id',me.id).maybeSingle();
  if(error||!data)return;
  if(isImg(data.avatar)&&data.avatar!==avatarUrl)setAvatar(data.avatar);
  applying=true;try{if(data.settings&&typeof data.settings==='object')rawSet.call(localStorage,'degenSettings',JSON.stringify(data.settings));if(Array.isArray(data.theme_presets))rawSet.call(localStorage,'degenThemePresets',JSON.stringify(data.theme_presets));if(typeof data.font==='string'&&data.font){rawSet.call(localStorage,'degenFont',data.font);useFont(data.font)}}finally{applying=false}
+ refreshUI();
  window.dispatchEvent(new Event('accountpreferenceschange'));
  const t=Date.parse(data.calendars_updated_at)||0;
- if(Array.isArray(data.calendars)&&data.calendars.length&&t&&t!==cloudMs){refreshUI();adoptCals(data.calendars);cloudMs=t}
+ if(Array.isArray(data.calendars)&&data.calendars.length&&t&&t!==cloudMs){adoptCals(data.calendars);cloudMs=t}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshFromCloud();confirmNow()}});
 /* new bets reach every device on the account: live channel + focus/online/timer fallbacks */
@@ -1606,6 +1607,7 @@ function watchCloud(){
 }
 function unwatchCloud(){try{if(cloudChan&&sb)sb.removeChannel(cloudChan)}catch(e){}cloudChan=null;cloudChanUid=null}
 addEventListener('focus',()=>refreshFromCloud());
+addEventListener('hashchange',()=>{if(location.hash==='#home')refreshFromCloud()});
 addEventListener('online',()=>refreshFromCloud());
 setInterval(()=>{if(me&&calLoaded)watchCloud();if(!document.hidden)refreshFromCloud()},8000);
 addEventListener('pagehide',()=>{if(pushTimer){clearTimeout(pushTimer);pushTimer=0;pushCals()}});
@@ -2668,9 +2670,9 @@ function chart(bets){
  let hi=Math.max(0,...vals),lo=Math.min(0,...vals);if(hi===lo)hi=100;
  const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].find(m=>m*mag>=raw)*mag;
  hi=Math.ceil(hi/step)*step;lo=Math.floor(lo/step)*step;
- const y=v=>12+(hi-v)/(hi-lo)*200,w=530/months.length,short=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2});
- let out='';for(let v=lo;v<=hi+step/2;v+=step)out+=`<line x1="60" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="var(--c-line)" stroke-width="${Math.abs(v)<step/2?2.5:1}"/><text x="52" y="${y(v)+4}" text-anchor="end">${short.format(v)}</text>`;
- months.forEach((k,i)=>{const v=vals[i],x=60+i*w;if(v)out+=`<rect x="${x+w*.25}" width="${w*.5}" y="${Math.min(y(v),y(0))}" height="${Math.max(3,Math.abs(y(v)-y(0)))}" rx="3" fill="${v>0?'#22c55e':'#ef4444'}"><title>${MON[k%12]} ${money(v)}</title></rect>`;out+=`<text x="${x+w/2}" y="236" text-anchor="middle">${MON[k%12]}</text>`});
+ const y=v=>12+(hi-v)/(hi-lo)*200,w=518/months.length,short=new Intl.NumberFormat(loc(),{style:'currency',currency:cfg.currency,currencyDisplay:'narrowSymbol',notation:'compact',minimumFractionDigits:0,maximumFractionDigits:2});
+ let out='';for(let v=lo;v<=hi+step/2;v+=step)out+=`<line x1="72" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="var(--c-line)" stroke-width="${Math.abs(v)<step/2?2.5:1}"/><text x="66" y="${y(v)+4}" text-anchor="end">${short.format(v)}</text>`;
+ months.forEach((k,i)=>{const v=vals[i],x=72+i*w;if(v)out+=`<rect x="${x+w*.25}" width="${w*.5}" y="${Math.min(y(v),y(0))}" height="${Math.max(3,Math.abs(y(v)-y(0)))}" rx="3" fill="${v>0?'#22c55e':'#ef4444'}"><title>${MON[k%12]} ${money(v)}</title></rect>`;out+=`<text x="${x+w/2}" y="236" text-anchor="middle">${MON[k%12]}</text>`});
  return `<svg viewBox="0 0 600 244" role="img" aria-label="Monthly profit and loss">${out}</svg>`;
 }
 function draw(){
